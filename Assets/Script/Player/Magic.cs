@@ -8,13 +8,15 @@ public class Magic : MonoBehaviour
     public SpellUIManager spellUIManager;
 
     [Header("Spell State")]
+    // Daftar semua kaset sihir yang pemain pegang
     [SerializeField] private List<SpellSO> availableSpells = new List<SpellSO>();
     
-    // Ditambahkan [SerializeField] agar muncul di Inspector persis seperti di YouTube
+    // Memunculkan Index di Inspector agar mudah dipantau
     [SerializeField] private int currentIndex = 0;
     
     private float nextCastTime;
 
+    // Mengambil kaset sihir yang saat ini sedang dipilih
     public SpellSO CurrentSpell
     {
         get
@@ -25,6 +27,7 @@ public class Magic : MonoBehaviour
         }
     }
 
+    // Syarat boleh merapal: Ada sihir yang terpasang & cooldown selesai
     public bool CanCast => CurrentSpell != null && Time.time >= nextCastTime;
 
     private void Start()
@@ -44,6 +47,7 @@ public class Magic : MonoBehaviour
         CurrentSpell.Cast(player);
     }
 
+    // --- FUNGSI MENGGANTI SIHIR HOTBAR ---
     public void NextSpell()
     {
         if (availableSpells.Count == 0) return;
@@ -76,5 +80,32 @@ public class Magic : MonoBehaviour
     public void AnimationFinished()
     {
         player.AttackAnimationFinished();
+    }
+
+    // =========================================================
+    // --- FUNGSI BARU (EPISODE 16): MEMPELAJARI SIHIR DARI LOOT
+    // =========================================================
+    public void LearnSpell(SpellSO newSpell)
+    {
+        // 1. Jika belum punya sihir ini, tambahkan ke dalam daftar tas
+        if (!availableSpells.Contains(newSpell))
+        {
+            availableSpells.Add(newSpell);
+        }
+
+        // 2. Pastikan index pemilihan hotbar tidak error/keluar batas
+        currentIndex = Mathf.Clamp(currentIndex, 0, availableSpells.Count - 1);
+
+        // 3. Perbarui tampilan slot di UI
+        if (spellUIManager != null)
+        {
+            spellUIManager.ShowSpells(availableSpells);
+        }
+
+        // 4. Nyalakan highlight untuk slot sihir yang sedang aktif
+        if (availableSpells.Count > 0)
+        {
+            HighlightCurrentSpell();
+        }
     }
 }

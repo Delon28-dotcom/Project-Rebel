@@ -6,7 +6,7 @@ public class PlayerIdleState : PlayerState
 
     public override void Enter()
     {
-        player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
+        
         player.anim.SetInteger("AnimState", 0); 
 
         // Menghapus memori input hantu (Anti Input-Buffering Bug)
@@ -51,5 +51,6 @@ public class PlayerIdleState : PlayerState
         {
             player.ChangeState(player.MoveState);
         }
+        player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
     }
 }

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 748065a9444a6154c8c21c14c27dadfd, type: 3}
   m_Name: Spark Lv. 1
   m_EditorClassIdentifier: Assembly-CSharp::SparkSpellSO
-  spellName: Spark Lv. 1
-  cooldown: 0
+  itemName: Spark_Scroll
   icon: {fileID: 310251829, guid: a93529e7c5e890e45bf9464cc38c571d, type: 3}
+  itemSprite: {fileID: 21300124, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  cooldown: 0
   damage: 3
   radius: 5
   enemyLayer:

@@ -1,12 +1,22 @@
 using UnityEngine;
 
-public abstract class SpellSO : ScriptableObject
+// SEKARANG INHERIT DARI CollectibleSO, BUKAN ScriptableObject
+public abstract class SpellSO : CollectibleSO
 {
-    [Header("General")]
-    public string spellName;
+    [Header("General Spell Settings")]
     public float cooldown;
-    public Sprite icon; // Untuk UI nanti
+    // Variabel 'icon' dan 'name' sudah otomatis diwariskan dari CollectibleSO
 
-    // Kontrak wajib: Setiap sihir spesifik harus punya cara merapal (cast)-nya masing-masing
+    // Kita jalankan fungsi Collect dari kakeknya (CollectibleSO)
+    public override void Collect(Player player)
+    {
+        if (player.magic != null)
+        {
+            // Beritahu sistem Magic untuk mempelajari sihir ini
+            player.magic.LearnSpell(this);
+        }
+    }
+
+    // Kontrak wajib khusus sihir
     public abstract void Cast(Player player);
 }

@@ -25,9 +25,14 @@ public class Player : MonoBehaviour
 
     [Header("Ground Check")]
     public Transform groundCheck;
-    public float groundCheckRadius = 0.5f;
+    public float groundCheckRadius = 0.15f; // Pastikan ukurannya kecil di Inspector
     public LayerMask groundLayer;
     public bool isGrounded;
+
+    [Header("Wall Check")]
+    public Transform wallCheck;
+    public float wallCheckRadius = 0.5f;
+    public bool IsTouchingWall { get; private set; } 
 
     [Header("Roll Settings")]
     public float slideSpeed = 10f; 
@@ -48,6 +53,7 @@ public class Player : MonoBehaviour
     public PlayerRollState RollState { get; private set; }
     public PlayerAttackState AttackState { get; private set; } 
     public PlayerSpellcastState SpellcastState { get; private set; } 
+    public PlayerWallJumpState WallJumpState { get; private set; }
 
     // --- INPUT PROPERTIES ---
     public Vector2 MoveInput { get; private set; }
@@ -70,6 +76,7 @@ public class Player : MonoBehaviour
         RollState = new PlayerRollState(this);
         AttackState = new PlayerAttackState(this); 
         SpellcastState = new PlayerSpellcastState(this); 
+        WallJumpState = new PlayerWallJumpState(this); 
     }
 
     void Start()
@@ -86,6 +93,19 @@ public class Player : MonoBehaviour
     void Update()
     {
         if (anim == null || playerCollider == null || headCheck == null) return;
+        
+        // ==========================================
+        // BYPASS: PAKSA WALL JUMP DARI STATE MANAPUN
+        // ==========================================
+        if (JumpPressed && IsTouchingWall && !isGrounded)
+        {
+            Debug.Log("WALL JUMP DIPAKSA!");
+            ChangeState(WallJumpState);
+            JumpPressed = false; // Matikan tombol agar tidak double eksekusi
+            return; // Hentikan update state lain agar fokus memantul
+        }
+        // ==========================================
+
         if (CurrentState != null) CurrentState.LogicUpdate();
         HandleAnimations();
     }
@@ -93,8 +113,11 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         if (rb == null || groundCheck == null) return;
+        
         CheckGrounded();
+        CheckForWalls(); 
         ApplyVariableGravity();
+        
         if (CurrentState != null) CurrentState.PhysicsUpdate();
     }
 
@@ -130,7 +153,21 @@ public class Player : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
-    private void ApplyVariableGravity()
+    private void CheckForWalls()
+    {
+        if (wallCheck != null)
+        {
+            IsTouchingWall = Physics2D.OverlapCircle(wallCheck.position, wallCheckRadius, groundLayer);
+            
+            // Log ini akan muncul di Console jika radar sehat menyentuh dinding
+            if (IsTouchingWall) 
+            {
+                Debug.Log("RADAR: Dinding terdeteksi!");
+            }
+        }
+    }
+
+    public void ApplyVariableGravity()
     {
         if (rb.linearVelocity.y < -0.1f) rb.gravityScale = fallGravity;
         else if (rb.linearVelocity.y > 0.1f) rb.gravityScale = jumpGravity;
@@ -152,17 +189,20 @@ public class Player : MonoBehaviour
         } catch { }
     }
 
-    // ========================================================
-    // --- INPUT SYSTEM METHODS (BAGIAN PERBAIKAN UTAMA) ---
-    // ========================================================
+    // --- INPUT SYSTEM METHODS ---
     public void OnMove(InputValue value) { MoveInput = value.Get<Vector2>(); }
-    public void OnJump(InputValue value) { JumpPressed = value.isPressed; JumpReleased = !value.isPressed; }
+    
+    // Syarat lompat dilonggarkan agar State Machine yang memutuskan
+    public void OnJump(InputValue value) 
+    { 
+        JumpPressed = value.isPressed; 
+        JumpReleased = !value.isPressed; 
+    }
+    
     public void OnRun(InputValue value) { RunPressed = value.isPressed; }
     public void OnRoll(InputValue value) { RollPressed = value.isPressed; }
     public void OnAttack(InputValue value) { AttackPressed = value.isPressed; }
     public void OnSpellcast(InputValue value) { SpellcastPressed = value.isPressed; } 
-
-    // Dua fungsi di bawah ini disesuaikan dengan nama Action di Unity Input Anda:
     public void OnLeftShoulder(InputValue value) { if (value.isPressed) magic.PreviousSpell(); }
     public void OnRightShoulder(InputValue value) { if (value.isPressed) magic.NextSpell(); }
 
@@ -170,5 +210,6 @@ public class Player : MonoBehaviour
     {
         if (groundCheck != null) { Gizmos.color = Color.red; Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius); }
         if (headCheck != null) { Gizmos.color = Color.blue; Gizmos.DrawWireSphere(headCheck.position, headCheckRadius); }
+        if (wallCheck != null) { Gizmos.color = Color.green; Gizmos.DrawWireSphere(wallCheck.position, wallCheckRadius); }
     }
 }
