@@ -5,22 +5,35 @@ public class Enemy : MonoBehaviour
     public Animator anim;
     public Health health;
 
-    // Menghubungkan (subscribe) ke event OnDamaged saat objek aktif
     private void OnEnable()
     {
         health.OnDamaged += HandleDamage;
+        health.OnDeath += HandleDeath; 
     }
 
-    // Memutuskan hubungan (unsubscribe) untuk mencegah memory leak
     private void OnDisable()
     {
         health.OnDamaged -= HandleDamage;
+        health.OnDeath -= HandleDeath; 
     }
 
-    // Fungsi yang akan dijalankan otomatis saat health.OnDamaged terpanggil
     private void HandleDamage()
     {
-        // Disesuaikan dengan parameter Animator milik Anda
         anim.SetTrigger("isHurt");
+    }
+
+    private void HandleDeath()
+    {
+        // Memulai animasi mati
+        if (anim != null)
+        {
+            anim.SetTrigger("isDeath"); // Sudah disesuaikan dengan ejaan di Animator Anda
+        }
+    }
+
+    // --- TAMBAHKAN FUNGSI INI KHUSUS UNTUK ANIMATION EVENT ---
+    public void DestroySelf()
+    {
+        Destroy(gameObject); // Menghapus objek musuh ini secara permanen dari arena
     }
 }
