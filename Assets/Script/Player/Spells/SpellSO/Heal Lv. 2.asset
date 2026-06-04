@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f961bc322bac9a4a930247b5382533d, type: 3}
+  m_Name: Heal Lv. 2
+  m_EditorClassIdentifier: Assembly-CSharp::HealSpellSO
+  spellName: Heal Lv. 1
+  cooldown: 10
+  icon: {fileID: 0}
+  healAmount: 40
+  healEffectPrefab: {fileID: 865305575304766279, guid: d7944b518c8691641b2e54bda55e9c66, type: 3}

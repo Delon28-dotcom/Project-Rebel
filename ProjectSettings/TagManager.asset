@@ -13,8 +13,8 @@ TagManager:
   - UI
   - Ground
   - Enemy
-  - 
-  - 
+  - Player
+  - Loot
   - 
   - 
   - 
@@ -43,6 +43,9 @@ TagManager:
     locked: 0
   - name: Ground
     uniqueID: 2496049365
+    locked: 0
+  - name: UILayer
+    uniqueID: 2393901483
     locked: 0
   m_RenderingLayers:
   - Default

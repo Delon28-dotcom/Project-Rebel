@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 748065a9444a6154c8c21c14c27dadfd, type: 3}
+  m_Name: Spark Lv. 1
+  m_EditorClassIdentifier: Assembly-CSharp::SparkSpellSO
+  itemName: Spark_Scroll
+  icon: {fileID: 310251829, guid: a93529e7c5e890e45bf9464cc38c571d, type: 3}
+  itemSprite: {fileID: 21300124, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  cooldown: 0
+  damage: 3
+  radius: 5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  sparkEffectPrefab: {fileID: 4524767128266883359, guid: 16e975042b3fc6943b092081f6461eb2, type: 3}

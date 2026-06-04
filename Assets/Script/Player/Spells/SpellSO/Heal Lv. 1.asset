@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f961bc322bac9a4a930247b5382533d, type: 3}
+  m_Name: Heal Lv. 1
+  m_EditorClassIdentifier: Assembly-CSharp::HealSpellSO
+  itemName: Heal_Scroll
+  icon: {fileID: 576122856, guid: a93529e7c5e890e45bf9464cc38c571d, type: 3}
+  itemSprite: {fileID: 21300178, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  cooldown: 5
+  healAmount: 20
+  healEffectPrefab: {fileID: 865305575304766279, guid: d7944b518c8691641b2e54bda55e9c66, type: 3}

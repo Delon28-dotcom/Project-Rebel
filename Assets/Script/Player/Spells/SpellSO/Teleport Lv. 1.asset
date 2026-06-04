@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c03d47fde826c3468886f1262587e53, type: 3}
+  m_Name: Teleport Lv. 1
+  m_EditorClassIdentifier: Assembly-CSharp::TeleportSpellSO
+  itemName: Teleport_Scroll
+  icon: {fileID: -201035885, guid: a93529e7c5e890e45bf9464cc38c571d, type: 3}
+  itemSprite: {fileID: 21300182, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  cooldown: 1
+  range: 5
+  playerRadius: 1.5
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 128
