@@ -19,21 +19,35 @@ public class PlayerJumpState : PlayerState
 
     public override void LogicUpdate()
     {
-        // 1. CEK WALL JUMP
+        // ========================================================
+        // 1. TRANSISI KE WALL SLIDE (Fitur Baru Ep 21)
+        // Syarat: Di udara + Nempel dinding + Gerakan jatuh (Y < 0) + Tekan arah ke dinding
+        // ========================================================
+        if (!player.isGrounded && 
+            player.IsTouchingWall && 
+            player.rb.linearVelocity.y < -0.1f && 
+            Mathf.Sign(player.MoveInput.x) == player.facingDirection && 
+            Mathf.Abs(player.MoveInput.x) > 0.1f)
+        {
+            player.ChangeState(player.WallSlideState);
+            return;
+        }
+
+        // 2. CEK WALL JUMP LOMPATAN ULANG
         if (player.JumpPressed && player.IsTouchingWall)
         {
             player.ChangeState(player.WallJumpState);
             return; 
         }
 
-        // 2. CEK MENDARAT
+        // 3. CEK MENDARAT
         if (player.isGrounded && player.rb.linearVelocity.y <= 0.1f)
         {
             player.ChangeState(player.IdleState);
             return;
         }
 
-        // Cek aksi lain di udara
+        // Cek aksi serangan/sihir di udara
         if (player.AttackPressed)
         {
             player.ChangeState(player.AttackState);
@@ -46,16 +60,11 @@ public class PlayerJumpState : PlayerState
 
     public override void PhysicsUpdate()
     {
-        // 1. Izinkan karakter bergerak secara horizontal di udara
+        // Izinkan kontrol pergerakan horizontal dan berbalik arah di udara
         player.rb.linearVelocity = new Vector2(player.MoveInput.x * player.walkSpeed, player.rb.linearVelocity.y);
-
-        // ========================================================
-        // 2. PERBAIKAN FLIP: Panggil fungsi Flip agar karakter 
-        //    bisa menengok ke kiri/kanan saat berada di udara!
-        // ========================================================
         player.Flip();
 
-        // 3. Fitur Short Jump
+        // Fitur Short Jump
         if (player.JumpReleased && player.rb.linearVelocity.y > 0)
         {
             player.rb.linearVelocity = new Vector2(player.rb.linearVelocity.x, player.rb.linearVelocity.y * player.jumpCutMultiplier);

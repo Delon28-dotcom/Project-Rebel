@@ -54,6 +54,7 @@ public class Player : MonoBehaviour
     public PlayerAttackState AttackState { get; private set; } 
     public PlayerSpellcastState SpellcastState { get; private set; } 
     public PlayerWallJumpState WallJumpState { get; private set; }
+    public PlayerWallSlideState WallSlideState { get; private set; }
 
     // --- INPUT PROPERTIES ---
     public Vector2 MoveInput { get; private set; }
@@ -77,6 +78,7 @@ public class Player : MonoBehaviour
         AttackState = new PlayerAttackState(this); 
         SpellcastState = new PlayerSpellcastState(this); 
         WallJumpState = new PlayerWallJumpState(this); 
+        WallSlideState = new PlayerWallSlideState(this);
     }
 
     void Start()
