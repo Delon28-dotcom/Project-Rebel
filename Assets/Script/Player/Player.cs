@@ -45,6 +45,9 @@ public class Player : MonoBehaviour
     public Transform headCheck;
     public float headCheckRadius = 0.2f;
 
+    public PlayerDamagedState damagedState;
+    public Damage damage;
+
     // --- FSM STATES ---
     public PlayerState CurrentState { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
@@ -79,6 +82,7 @@ public class Player : MonoBehaviour
         SpellcastState = new PlayerSpellcastState(this); 
         WallJumpState = new PlayerWallJumpState(this); 
         WallSlideState = new PlayerWallSlideState(this);
+        damagedState = new PlayerDamagedState(this);
     }
 
     void Start()

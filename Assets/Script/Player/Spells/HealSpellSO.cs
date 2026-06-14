@@ -12,8 +12,9 @@ public class HealSpellSO : SpellSO
         // 1. Cek apakah player memiliki komponen Health
         if (player.health != null)
         {
-            // 2. Tambahkan darah
-            player.health.ChangeHealth(healAmount);
+            // 2. KOREKSI MUTLAK: Tambahkan player.transform.position sebagai parameter kedua.
+            // Ini diperlukan agar cocok dengan cetakan fungsi ChangeHealth(int, Vector2).
+            player.health.ChangeHealth(healAmount, player.transform.position);
 
             // 3. Munculkan efek visual jika ada
             if (healEffectPrefab != null)

@@ -3,13 +3,17 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public Rigidbody2D RB { get; private set; }
-    public EnemyStateMachine StateMachine { get; private set; }
-    public EnemySenses Senses { get; private set; }
-    
-    // Referensi Animasi
     public Animator Anim { get; private set; }
-
+    
+    // KOREKSI 1: Mengembalikan SerializeField agar file Bringer_Config bisa dimasukkan di Inspector
     [field: SerializeField] public EnemyConfig Config { get; private set; }
+    
+    public Enemy_Combat Combat { get; private set; }
+    
+    // KOREKSI 2: Menyamakan ejaan menjadi EnemySenses (tanpa underscore)
+    public EnemySenses Senses { get; private set; }
+
+    public EnemyStateMachine StateMachine { get; private set; }
 
     public int FacingDirection { get; private set; } = -1; // Default Kiri (Bringer)
 
@@ -18,6 +22,10 @@ public class Enemy : MonoBehaviour
         RB = GetComponent<Rigidbody2D>();
         Senses = GetComponent<EnemySenses>();
         Anim = GetComponentInChildren<Animator>(); // Mengambil animator dari anak objek (Sprites)
+        
+        // KOREKSI 3: Mengambil komponen Combat yang menempel pada objek ini
+        Combat = GetComponent<Enemy_Combat>();
+        
         StateMachine = new EnemyStateMachine();
     }
 
@@ -28,25 +36,28 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        if (StateMachine.CurrentState != null)
-            StateMachine.CurrentState.LogicUpdate();
+        // Menggunakan null-conditional operator (?.), lebih ringkas dan tetap aman
+        StateMachine.CurrentState?.LogicUpdate();
     }
 
     private void FixedUpdate()
     {
-        if (StateMachine.CurrentState != null)
-            StateMachine.CurrentState.PhysicsUpdate();
+        StateMachine.CurrentState?.PhysicsUpdate();
     }
 
     public void Flip()
     {
         FacingDirection *= -1; 
         Vector3 scale = transform.localScale;
-        scale.x *= -1; 
+        
+        // Logika Absolut: Mengikat visual secara ketat pada FacingDirection
+        // Karena base sprite menghadap kiri, nilai X positif = hadap kiri (-1), X negatif = hadap kanan (1)
+        scale.x = Mathf.Abs(scale.x) * (FacingDirection == -1 ? 1 : -1); 
+        
         transform.localScale = scale;
     }
 
-    // Fungsi baru untuk melihat arah pemain
+    // Fungsi untuk melihat arah pemain
     public void FaceTarget(Transform target)
     {
         float offset = target.position.x - transform.position.x;
@@ -56,5 +67,10 @@ public class Enemy : MonoBehaviour
         {
             Flip();
         }
+    }
+
+    public void OnAnimationFinished() 
+    {
+        StateMachine.CurrentState?.OnAnimationFinished();
     }
 }
