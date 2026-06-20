@@ -291,7 +291,6 @@ GameObject:
   - component: {fileID: 225443956}
   - component: {fileID: 225443955}
   - component: {fileID: 225443954}
-  - component: {fileID: 225443958}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -338,6 +337,7 @@ MonoBehaviour:
   playerInput: {fileID: 225443955}
   anim: {fileID: 1677962566}
   playerCollider: {fileID: 225443957}
+  damage: {fileID: 1677962570}
   walkSpeed: 5
   runSpeed: 10
   jumpForce: 17
@@ -455,20 +455,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.009000003, y: 1.379497}
   m_Size: {x: 1.07, y: 2.4910064}
   m_Direction: 0
---- !u!114 &225443958
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 225443952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4aca451c8cfaab14a848bbb01afd4409, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 10
-  maxHealth: 10
 --- !u!1 &358077355
 GameObject:
   m_ObjectHideFlags: 0
@@ -8534,6 +8520,7 @@ GameObject:
   - component: {fileID: 1677962567}
   - component: {fileID: 1677962568}
   - component: {fileID: 1677962569}
+  - component: {fileID: 1677962570}
   m_Layer: 8
   m_Name: Sprites
   m_TagString: Untagged
@@ -8687,8 +8674,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4aca451c8cfaab14a848bbb01afd4409, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  health: 1
-  maxHealth: 1
+  health: 100
+  maxHealth: 100
+--- !u!114 &1677962570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677962560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85df74f540e31214795787919d599419, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Damage
+  player: {fileID: 225443954}
+  health: {fileID: 1677962569}
+  knockbackForce: 20
+  knockbackDuration: 0.2
 --- !u!1 &1720170042
 GameObject:
   m_ObjectHideFlags: 0
