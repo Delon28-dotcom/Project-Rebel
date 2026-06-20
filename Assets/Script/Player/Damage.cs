@@ -11,22 +11,37 @@ public class Damage : MonoBehaviour
     private void OnEnable()
     {
         health.OnDamaged += HandleDamage;
+        health.OnDeath += HandleDeath;
     }
 
     private void OnDisable()
     {
         health.OnDamaged -= HandleDamage;
+        health.OnDeath -= HandleDeath;
     }
 
     private void HandleDamage(Vector2 sourcePosition)
     {
+        int knockbackDir = 0;
         // Tentukan arah pentalan (jika posisi player > posisi sumber, terpental ke kanan)
-        int knockbackDir = transform.position.x > sourcePosition.x ? 1 : -1;
+        knockbackDir = transform.position.x > sourcePosition.x ? 1 : -1;
 
         // Kirim data arah ke DamagedState
         player.damagedState.SetParameters(knockbackDir);
         
         // Pindahkan state ke DamagedState
         player.ChangeState(player.damagedState);
+    }
+
+    void HandleDeath(Vector2 sourcePosition)
+    {
+        int knockbackDir = 0;
+        // Tentukan arah pentalan (jika posisi player > posisi sumber, terpental ke kanan)
+        knockbackDir = transform.position.x > sourcePosition.x ? 1 : -1;
+
+        // Kirim data arah ke DamagedState
+        player.deathState.SetParameters(knockbackDir);
+        // Pindahkan state ke DeathState
+        player.ChangeState(player.deathState);
     }
 }

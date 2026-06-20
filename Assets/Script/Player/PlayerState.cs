@@ -20,7 +20,7 @@ public abstract class PlayerState
         // Sekarang variabel-variabel ini sudah dideklarasikan, maka ini akan berjalan
         this.rb = player.GetComponent<Rigidbody2D>();
         this.anim = player.GetComponentInChildren<Animator>(); // Menggunakan GetComponentInChildren biasanya lebih aman untuk model karakter
-        this.damage = player.GetComponent<Damage>();
+        this.damage = player.GetComponentInChildren<Damage>();
         
         this.combat = player.combat;
         this.magic = player.magic; 

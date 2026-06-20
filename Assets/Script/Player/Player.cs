@@ -11,6 +11,9 @@ public class Player : MonoBehaviour
     public PlayerInput playerInput;
     public Animator anim;
     public CapsuleCollider2D playerCollider;
+    
+    // VARIABEL DAMAGE SUDAH DIDAPATKAN (DI-ASSIGN) DI AWAKE
+    public Damage damage; 
 
     [Header("Movement Variables")]
     public float walkSpeed = 5f;
@@ -25,7 +28,7 @@ public class Player : MonoBehaviour
 
     [Header("Ground Check")]
     public Transform groundCheck;
-    public float groundCheckRadius = 0.15f; // Pastikan ukurannya kecil di Inspector
+    public float groundCheckRadius = 0.15f; 
     public LayerMask groundLayer;
     public bool isGrounded;
 
@@ -45,9 +48,6 @@ public class Player : MonoBehaviour
     public Transform headCheck;
     public float headCheckRadius = 0.2f;
 
-    public PlayerDamagedState damagedState;
-    public Damage damage;
-
     // --- FSM STATES ---
     public PlayerState CurrentState { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
@@ -58,6 +58,8 @@ public class Player : MonoBehaviour
     public PlayerSpellcastState SpellcastState { get; private set; } 
     public PlayerWallJumpState WallJumpState { get; private set; }
     public PlayerWallSlideState WallSlideState { get; private set; }
+    public PlayerDamagedState damagedState;
+    public PlayerDeathState deathState;
 
     // --- INPUT PROPERTIES ---
     public Vector2 MoveInput { get; private set; }
@@ -74,6 +76,15 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
+        // KOREKSI MUTLAK: Mengambil referensi Damage dari objek anak tempat Sprite berada.
+        // Jika tidak ada ini, PlayerDamagedState akan error NullReference!
+        damage = GetComponentInChildren<Damage>();
+        
+        // Pastikan variabel komponen inti lain juga tidak kosong
+        if (anim == null) anim = GetComponentInChildren<Animator>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+
+        // Inisialisasi States
         IdleState = new PlayerIdleState(this);
         MoveState = new PlayerMoveState(this);
         JumpState = new PlayerJumpState(this);
@@ -83,6 +94,7 @@ public class Player : MonoBehaviour
         WallJumpState = new PlayerWallJumpState(this); 
         WallSlideState = new PlayerWallSlideState(this);
         damagedState = new PlayerDamagedState(this);
+        deathState = new PlayerDeathState(this);
     }
 
     void Start()
@@ -100,17 +112,13 @@ public class Player : MonoBehaviour
     {
         if (anim == null || playerCollider == null || headCheck == null) return;
         
-        // ==========================================
         // BYPASS: PAKSA WALL JUMP DARI STATE MANAPUN
-        // ==========================================
         if (JumpPressed && IsTouchingWall && !isGrounded)
         {
-            Debug.Log("WALL JUMP DIPAKSA!");
             ChangeState(WallJumpState);
-            JumpPressed = false; // Matikan tombol agar tidak double eksekusi
-            return; // Hentikan update state lain agar fokus memantul
+            JumpPressed = false; 
+            return; 
         }
-        // ==========================================
 
         if (CurrentState != null) CurrentState.LogicUpdate();
         HandleAnimations();
@@ -164,12 +172,6 @@ public class Player : MonoBehaviour
         if (wallCheck != null)
         {
             IsTouchingWall = Physics2D.OverlapCircle(wallCheck.position, wallCheckRadius, groundLayer);
-            
-            // Log ini akan muncul di Console jika radar sehat menyentuh dinding
-            if (IsTouchingWall) 
-            {
-                Debug.Log("RADAR: Dinding terdeteksi!");
-            }
         }
     }
 
@@ -182,6 +184,7 @@ public class Player : MonoBehaviour
 
     public void Flip()
     {
+        if(CurrentState == damagedState || CurrentState == deathState) return; // Jangan flip saat terluka atau mati
         if (MoveInput.x > 0.1f) facingDirection = 1;
         else if (MoveInput.x < -0.1f) facingDirection = -1;
         transform.localScale = new Vector3(facingDirection, 1, 1);
@@ -198,7 +201,6 @@ public class Player : MonoBehaviour
     // --- INPUT SYSTEM METHODS ---
     public void OnMove(InputValue value) { MoveInput = value.Get<Vector2>(); }
     
-    // Syarat lompat dilonggarkan agar State Machine yang memutuskan
     public void OnJump(InputValue value) 
     { 
         JumpPressed = value.isPressed; 

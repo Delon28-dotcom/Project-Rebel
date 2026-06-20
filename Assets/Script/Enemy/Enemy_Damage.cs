@@ -55,7 +55,9 @@ public class Enemy_Damage : MonoBehaviour
         }
     }
 
-    private void HandleDeath()
+    // KOREKSI MUTLAK: Tambahkan parameter (Vector2 sourcePosition) di sini!
+    // Meskipun musuh tidak menggunakannya untuk terpental, ia wajib menerimanya agar tidak error CS0123.
+    private void HandleDeath(Vector2 sourcePosition)
     {
         // Logika kematian Anda yang sangat rapi dan aman!
         

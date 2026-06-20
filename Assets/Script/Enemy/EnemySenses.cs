@@ -21,18 +21,27 @@ public class EnemySenses : MonoBehaviour
 
     public Transform GetChaseTarget()
     {
-        // Mendeteksi pemain dalam radius lingkaran
+        // 1. Mendeteksi pemain dalam radius lingkaran
         Collider2D hit = Physics2D.OverlapCircle(attackPoint.position, config.chaseRange, config.targetLayer);
         
-        if (hit != null) 
+        // 2. KOREKSI MUTLAK: Jika radar kosong, langsung hentikan fungsi dengan aman
+        if (hit == null) 
         {
-            // Catatan Eksplorasi: Jika nanti Anda tidak ingin musuh melihat tembus pandang, 
-            // Anda bisa menambahkan raycast dari enemy ke hit.transform.position 
-            // untuk memastikan tidak ada config.wallLayer yang menghalangi di antara mereka.
-            return hit.transform;
+            return null;
+        }
+
+        // 3. Jika radar menangkap sesuatu, ambil komponen Player-nya
+        Player player = hit.GetComponent<Player>();
+        
+        // 4. Pastikan objek tersebut benar-benar pemain, lalu cek apakah dia sudah mati
+        if (player != null && player.CurrentState == player.deathState) 
+        {
+            // Jika pemain sudah mati, abaikan (kembalikan null agar musuh berhenti mengejar mayat)
+            return null;
         }
         
-        return null; 
+        // 5. Jika lolos semua pengecekan (pemain ada dan masih hidup), kembalikan posisinya!
+        return hit.transform;
     }
 
     private void OnDrawGizmosSelected()

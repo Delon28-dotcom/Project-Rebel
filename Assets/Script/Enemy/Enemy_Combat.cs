@@ -34,7 +34,7 @@ public class Enemy_Combat : MonoBehaviour
 
         Debug.Log("<color=orange>Pukulan mengenai: " + hit.name + "</color>");
 
-        Health health = hit.GetComponent<Health>();
+        Health health = hit.GetComponentInChildren<Health>();
         if (health != null)
         {
             health.ChangeHealth(-config.meleeDamage, transform.position);
