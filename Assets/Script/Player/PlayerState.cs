@@ -3,15 +3,25 @@ using UnityEngine;
 public abstract class PlayerState
 {
     protected Player player;
+    
+    // DAFTARKAN VARIABEL DI SINI agar bisa diakses oleh kelas anak
+    protected Rigidbody2D rb;
+    protected Animator anim;
+    protected Damage damage;
+    
     protected Combat combat;
-    protected Magic magic; // Referensi untuk komponen sihir
+    protected Magic magic; 
 
     // Constructor
     public PlayerState(Player player)
     {
         this.player = player;
         
-        // Menyimpan referensi agar state lain tidak perlu memanggil GetComponent berulang kali
+        // Sekarang variabel-variabel ini sudah dideklarasikan, maka ini akan berjalan
+        this.rb = player.GetComponent<Rigidbody2D>();
+        this.anim = player.GetComponentInChildren<Animator>(); // Menggunakan GetComponentInChildren biasanya lebih aman untuk model karakter
+        this.damage = player.GetComponentInChildren<Damage>();
+        
         this.combat = player.combat;
         this.magic = player.magic; 
     }
@@ -22,7 +32,5 @@ public abstract class PlayerState
     public virtual void LogicUpdate() { }
     public virtual void PhysicsUpdate() { }
     
-    // Fungsi virtual agar bisa di-override oleh State yang membutuhkan sinyal dari animasi 
-    // (misalnya PlayerAttackState dan PlayerSpellcastState)
     public virtual void AttackAnimationFinished() { } 
 }

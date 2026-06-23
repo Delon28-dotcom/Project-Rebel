@@ -6,9 +6,11 @@ public class Health : MonoBehaviour
     public int health;
     public int maxHealth;
 
-    // Event/Sinyal yang akan disiarkan saat terluka atau mati
-    public Action OnDeath;
-    public Action OnDamaged;
+    // Event/Sinyal yang akan disiarkan saat mati
+    public Action<Vector2> OnDeath;
+    
+    // KOREKSI MUTLAK: Tambahkan <Vector2> agar sinyal membawa data posisi penyerang!
+    public Action<Vector2> OnDamaged;
 
     void Start()
     {
@@ -16,7 +18,8 @@ public class Health : MonoBehaviour
         health = maxHealth;
     }
 
-    public void ChangeHealth(int amount)
+    // KOREKSI MUTLAK: Menerima data posisi penyerang (sourcePosition)
+    public void ChangeHealth(int amount, Vector2 sourcePosition)
     {
         health += amount;
 
@@ -28,12 +31,13 @@ public class Health : MonoBehaviour
         // Jika darah habis (mati)
         else if (health <= 0)
         {
-            OnDeath?.Invoke(); // Tanda tanya mencegah error jika tidak ada yang "mendengarkan" event ini
+            OnDeath?.Invoke(sourcePosition); // Pancarkan sinyal kematian beserta titik kordinat datangnya pukulan!
         }
         // Jika hanya terluka (damage masuk)
         else if (amount < 0)
         {
-            OnDamaged?.Invoke();
+            // KOREKSI MUTLAK: Pancarkan sinyal beserta titik kordinat datangnya pukulan!
+            OnDamaged?.Invoke(sourcePosition);
         }
     }
 }

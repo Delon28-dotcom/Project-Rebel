@@ -11,6 +11,7 @@ public class SparkSpellSO : SpellSO
 
     public override void Cast(Player player)
     {
+        // Mendapatkan semua musuh dalam jangkauan
         Collider2D[] enemiesHit = Physics2D.OverlapCircleAll(player.transform.position, radius, enemyLayer);
 
         foreach (Collider2D enemyCollider in enemiesHit)
@@ -19,7 +20,9 @@ public class SparkSpellSO : SpellSO
             
             if (enemyHealth != null)
             {
-                enemyHealth.ChangeHealth(-damage);
+                // KOREKSI MUTLAK: Tambahkan posisi pemain sebagai titik pusat serangan!
+                // Ini akan dibaca oleh musuh untuk menentukan arah pentalan (knockback) mereka.
+                enemyHealth.ChangeHealth(-damage, player.transform.position);
 
                 if (sparkEffectPrefab != null)
                 {

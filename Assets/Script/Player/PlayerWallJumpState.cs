@@ -3,11 +3,7 @@ using UnityEngine;
 public class PlayerWallJumpState : PlayerState
 {
     private float horizontalJumpPercent = 0.5f; 
-    
-    // ==========================================
-    // FITUR BARU: Waktu Pengunci Input (Input Lockout)
-    // ==========================================
-    private float inputLockTime = 0.15f; // Berapa lama (detik) input diabaikan setelah melompat
+    private float inputLockTime = 0.15f; 
     private float lockTimer;
 
     public PlayerWallJumpState(Player player) : base(player)
@@ -21,35 +17,52 @@ public class PlayerWallJumpState : PlayerState
 
         int wallDirection = player.facingDirection;
 
-        // Auto-flip menjauh dari dinding
+        // Auto-flip awal menjauh dari dinding tempat memantul
         player.facingDirection = -wallDirection; 
         player.transform.localScale = new Vector3(player.facingDirection, 1, 1); 
 
-        // Lontarkan karakter
+        // Berikan gaya dorong pantulan
         float jumpDirectionX = -wallDirection * horizontalJumpPercent;
         player.rb.linearVelocity = new Vector2(jumpDirectionX, 1f) * player.jumpForce;
 
         player.JumpPressed = false;
         player.JumpReleased = false;
 
-        // Mulai hitung mundur pengunci input!
+        // Kunci input sementara agar gerakan dorong mulus keluar dari dinding
         lockTimer = inputLockTime;
     }
 
     public override void LogicUpdate()
     {
+        // ========================================================
+        // 1. TRANSISI KE WALL SLIDE (Fitur Baru Ep 21)
+        // Jika setelah memantul pemain malah berbalik menempel lagi ke dinding
+        // ========================================================
+        if (!player.isGrounded && 
+            player.IsTouchingWall && 
+            player.rb.linearVelocity.y < -0.1f && 
+            Mathf.Sign(player.MoveInput.x) == player.facingDirection && 
+            Mathf.Abs(player.MoveInput.x) > 0.1f)
+        {
+            player.ChangeState(player.WallSlideState);
+            return;
+        }
+
+        // Cek jika melakukan berantai lompatan dinding berikutnya
         if (player.JumpPressed && player.IsTouchingWall)
         {
             player.ChangeState(player.WallJumpState);
             return;
         }
         
+        // Cek jika mendarat di tanah
         if (player.isGrounded && player.rb.linearVelocity.y <= 0.1f)
         {
             player.ChangeState(player.IdleState);
             return;
         }
 
+        // Jika dorongan atas habis dan mulai turun, kembalikan ke kontrol melayang biasa
         if (player.rb.linearVelocity.y <= 0)
         {
             player.ChangeState(player.JumpState);
@@ -59,17 +72,13 @@ public class PlayerWallJumpState : PlayerState
 
     public override void PhysicsUpdate()
     {
-        // Kurangi timer setiap frame
         lockTimer -= Time.deltaTime;
 
-        // ========================================================
-        // HANYA izinkan Flip dan Air Steering JIKA timer sudah habis!
-        // ========================================================
+        // Jika waktu penguncian input selesai, berikan kendali balik ke tangan pemain
         if (lockTimer <= 0)
         {
-            player.Flip(); // Putar badan
+            player.Flip(); 
 
-            // Air steering (Belok di udara)
             if (Mathf.Abs(player.MoveInput.x) > 0.1f)
             {
                 float targetVelocityX = player.MoveInput.x * player.walkSpeed;

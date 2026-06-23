@@ -43,7 +43,9 @@ public class Combat : MonoBehaviour
             
             if (enemyHealth != null)
             {
-                enemyHealth.ChangeHealth(-damage);
+                // KOREKSI MUTLAK: Tambahkan transform.position sebagai parameter kedua.
+                // Ini mengirimkan koordinat Player ke musuh untuk kalkulasi arah terpental (Knockback).
+                enemyHealth.ChangeHealth(-damage, transform.position);
             }
         }
     }
