@@ -524,7 +524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 023c3c386d8a08147bae4486b818ce48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
-  sceneToLoad: level-3-1
+  sceneToLoad: level-1-1
 --- !u!114 &1286889397
 MonoBehaviour:
   m_ObjectHideFlags: 0

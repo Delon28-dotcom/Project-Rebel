@@ -21,6 +21,9 @@ public class Player : MonoBehaviour
     public float jumpForce = 15f;
     public float jumpCutMultiplier = 0.5f;
 
+    [Header("Wall Jump Settings")] // TAMBAHAN BARU
+    public float wallJumpUpForce = 15f; // Angka ini muncul di Inspector
+
     [Header("Gravity Variables")]
     public float normalGravity = 6f;
     public float fallGravity = 12f;
