@@ -5,10 +5,10 @@ public class PlayerWallSlideState : PlayerState
     private float wallSlideSpeed = -2f; 
     
     // ==========================================
-    // KONTROL JARAK DINDING (Ubah angka ini di kode jika masih berjarak/tembus)
+    // KONTROL JARAK DINDING
     // ==========================================
-    private float offsetDindingKanan = 0.1f; // Geseran saat menempel di tembok Kanan
-    private float offsetDindingKiri = -0.1f;   // Geseran saat menempel di tembok Kiri
+    private float offsetDindingKanan = 0.1f; 
+    private float offsetDindingKiri = -0.1f;  
 
     public PlayerWallSlideState(Player player) : base(player)
     {
@@ -19,11 +19,11 @@ public class PlayerWallSlideState : PlayerState
         player.anim.SetBool("IsWallSliding", true);
         
         // Terapkan geseran yang berbeda tergantung karakter sedang menghadap mana
-        if (player.facingDirection == 1) // Menghadap Kanan (Nempel dinding kanan)
+        if (player.facingDirection == 1) 
         {
             player.anim.transform.localPosition = new Vector3(offsetDindingKanan, 0f, 0f);
         }
-        else // Menghadap Kiri (Nempel dinding kiri)
+        else 
         {
             player.anim.transform.localPosition = new Vector3(offsetDindingKiri, 0f, 0f);
         }
@@ -31,19 +31,23 @@ public class PlayerWallSlideState : PlayerState
 
     public override void LogicUpdate()
     {
+        // 1. Jika tombol lompat ditekan
         if (player.JumpPressed)
         {
             player.JumpPressed = false; 
+            // Kirim ke WallJumpState untuk melakukan lompatan!
             player.ChangeState(player.WallJumpState);
             return;
         }
 
+        // 2. Jika menyentuh tanah
         if (player.isGrounded)
         {
             player.ChangeState(player.IdleState);
             return;
         }
 
+        // 3. Jika lepas dari dinding
         if (!player.IsTouchingWall || Mathf.Abs(player.MoveInput.x) < 0.1f)
         {
             player.ChangeState(player.JumpState); 
@@ -53,14 +57,14 @@ public class PlayerWallSlideState : PlayerState
 
     public override void PhysicsUpdate()
     {
+        // Tetap merosot ke bawah
         player.rb.linearVelocity = new Vector2(0f, wallSlideSpeed);
     }
 
     public override void Exit()
     {
         player.anim.SetBool("IsWallSliding", false);
-        
-        // Kembalikan visual ke tengah saat melompat/lepas dari dinding
+        // Kembalikan visual ke tengah
         player.anim.transform.localPosition = Vector3.zero;
     }
 }
