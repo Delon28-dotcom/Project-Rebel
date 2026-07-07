@@ -10,8 +10,6 @@ public class RoomTransitionManager : MonoBehaviour
 
     private void Start()
     {
-        // Dipanggil saat game pertama kali dimulai dari Main Menu
-        // Mengirimkan string kosong agar sistem tahu ini adalah initial load
         EnterRoom("", "");
     }
 
@@ -22,22 +20,22 @@ public class RoomTransitionManager : MonoBehaviour
 
     private IEnumerator Transition(string sceneName, string spawnID)
     {
-        // Cek apakah ini pertama kalinya game dimuat (sceneName kosong dari Start)
         bool isFirstLoad = string.IsNullOrEmpty(sceneName);
 
-        // 1. Fade ke warna hitam hanya jika BUKAN loading pertama
+        // 1. Fade ke warna hitam
         if (!isFirstLoad)
         {
             yield return screenFader.Fade(0f, 1f, 0.5f);
         }
 
-        // Unload ruangan lama (jika ada)
-        if (!string.IsNullOrEmpty(currentRoom))
+        // 2. Unload ruangan lama 
+        // KOREKSI MUTLAK: Tambahkan pengaman agar Bootstrap TIDAK PERNAH di-unload!
+        if (!string.IsNullOrEmpty(currentRoom) && currentRoom != "Bootstrap")
         {
             yield return SceneManager.UnloadSceneAsync(currentRoom);
         }
 
-        // Load ruangan baru jika sceneName tidak kosong
+        // 3. Load ruangan baru
         if (!isFirstLoad)
         {
             yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
@@ -46,30 +44,38 @@ public class RoomTransitionManager : MonoBehaviour
             if (newScene.IsValid())
             {
                 SceneManager.SetActiveScene(newScene);
+                // KOREKSI: Catat nama scene baru secara manual, jangan gunakan GetActiveScene()
+                currentRoom = sceneName; 
+            }
+        }
+        else
+        {
+            // KOREKSI MUTLAK UNTUK FIRST LOAD:
+            // Cari tahu map apa yang sedang terbuka bersama Bootstrap di Editor (misal: level-1-1)
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Scene s = SceneManager.GetSceneAt(i);
+                if (s.name != "Bootstrap")
+                {
+                    currentRoom = s.name; // Catat level tersebut sebagai ruangan saat ini
+                    SceneManager.SetActiveScene(s);
+                    break;
+                }
             }
         }
 
-        // Simpan nama scene yang sedang aktif saat ini
-        currentRoom = SceneManager.GetActiveScene().name;
-        
-        // 2. Logika Penyiapan Ruangan, Kamera, dan Parallax
+        // 4. Logika Penyiapan Kamera dan Player
         if (isFirstLoad)
         {
-            // Jika ini pertama kali game dimuat (dari Main Menu), 
-            // JANGAN panggil SetupRoom agar posisi player di Bootstrap tidak berpindah
-            // dan biarkan screenFader diam (tidak fade in/out)
             SetupCameraConfiner();
             ResetParallax();
         }
         else
         {
-            // Jika ini transisi antarpintu saat bermain normal, jalankan seluruh urutannya
             SetupRoom(spawnID);
             SetupCameraConfiner();
             ResetParallax();
 
-            // Beri jeda sebentar agar posisi kamera sinkron dengan player yang baru pindah, 
-            // lalu jalankan efek Fade dari hitam kembali menjadi terang
             yield return new WaitForSeconds(0.25f);
             yield return screenFader.Fade(1f, 0f, 1f);
         }

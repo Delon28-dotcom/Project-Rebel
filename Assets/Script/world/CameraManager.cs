@@ -3,7 +3,6 @@ using Unity.Cinemachine;
 
 public class CameraManager : MonoBehaviour
 {
-    // 1. Ubah CinemachineVirtualCamera menjadi CinemachineCamera untuk menghilangkan warning kuning
     [SerializeField] private CinemachineCamera vcam;
     public Transform camTransform;
 
@@ -11,12 +10,14 @@ public class CameraManager : MonoBehaviour
 
     private void Awake()
     {
+        // KOREKSI MUTLAK: Baris inilah yang menyelamatkan kamera Anda dari kehancuran!
+        DontDestroyOnLoad(gameObject);
+
         confiner = vcam.GetComponent<CinemachineConfiner2D>();
     }
 
     public void SetConfiner(Collider2D newConfiner)
     {
-        // 2. Ubah m_BoundingShape2D menjadi BoundingShape2D untuk menghilangkan error merah
         confiner.BoundingShape2D = newConfiner;
     }
 }
