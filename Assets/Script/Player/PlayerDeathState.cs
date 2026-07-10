@@ -17,8 +17,9 @@ public class PlayerDeathState : PlayerState
     {
         base.Enter();
         
-        // 1. Pemicu utama agar Animator pindah ke klip kematian
-        anim.SetBool("isDead", true);
+        // 1. Pemicu utama agar Animator pindah ke klip kematian langsung
+        player.anim.Play("Death");
+        player.PlaySound(player.deathSound);
 
         // 2. Terapkan fisika pentalan
         knockbackDuration = damage.knockbackDuration;
@@ -51,8 +52,5 @@ public class PlayerDeathState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        // Secara teori fungsi Exit ini tidak akan pernah dipanggil karena karakter sudah mati.
-        // Tapi ini adalah praktik pencegahan (failsafe) yang baik.
-        anim.SetBool("isDead", false);
     }
 }

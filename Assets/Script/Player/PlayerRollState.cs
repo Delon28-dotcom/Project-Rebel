@@ -15,7 +15,8 @@ public class PlayerRollState : PlayerState
         slideTimer = player.slideDuration;
         
         player.SetColliderSlide();
-        player.anim.SetTrigger("Roll");
+        player.anim.Play("Dash");
+        player.PlaySound(player.rollSound);
     }
 
     public override void LogicUpdate()
@@ -49,7 +50,7 @@ public class PlayerRollState : PlayerState
                 if (ceilingHit)
                 {
                     slideTimer = player.slideDuration; 
-                    player.anim.SetTrigger("Roll");
+                    player.anim.Play("Dash");
                 }
                 else
                 {

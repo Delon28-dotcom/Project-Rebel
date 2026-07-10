@@ -61,6 +61,15 @@ public class Enemy_Damage : MonoBehaviour
     {
         // Logika kematian Anda yang sangat rapi dan aman!
         
+        if (_enemyAI != null && !string.IsNullOrEmpty(_enemyAI.enemyID))
+        {
+            WorldStateManager stateManager = ServiceLocator.Get<WorldStateManager>(false);
+            if (stateManager != null)
+            {
+                stateManager.SaveState(_enemyAI.enemyID);
+            }
+        }
+
         // 1. Matikan otak AI agar tidak mencoba mengejar pemain saat sedang sekarat
         if (_enemyAI != null) 
             _enemyAI.enabled = false;

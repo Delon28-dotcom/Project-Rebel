@@ -15,8 +15,24 @@ public class Chest : MonoBehaviour
     
     [SerializeField] private List<CollectibleSO> lootTable = new List<CollectibleSO>();
 
+    [Header("Persistence")]
+    [SerializeField] private string chestID;
+
     private PlayerInput playerInput;
     private bool isOpened = false;
+
+    private void Start()
+    {
+        WorldStateManager stateManager = ServiceLocator.Get<WorldStateManager>(false);
+        if (stateManager != null && !string.IsNullOrEmpty(chestID) && stateManager.HasState(chestID))
+        {
+            isOpened = true;
+            if (anim != null)
+            {
+                anim.Play("ChestOpen", 0, 1.0f);
+            }
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -60,6 +76,12 @@ public class Chest : MonoBehaviour
     private IEnumerator OpenChestRoutine()
     {
         isOpened = true; 
+
+        WorldStateManager stateManager = ServiceLocator.Get<WorldStateManager>(false);
+        if (stateManager != null && !string.IsNullOrEmpty(chestID))
+        {
+            stateManager.SaveState(chestID);
+        }
 
         if (anim != null)
         {

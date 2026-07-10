@@ -17,6 +17,9 @@ public class Enemy : MonoBehaviour
 
     public int FacingDirection { get; private set; } = -1; // Default Kiri (Bringer)
 
+    [Header("Persistence")]
+    public string enemyID;
+
     private void Awake()
     {
         RB = GetComponent<Rigidbody2D>();
@@ -31,6 +34,13 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
+        WorldStateManager stateManager = ServiceLocator.Get<WorldStateManager>(false);
+        if (stateManager != null && !string.IsNullOrEmpty(enemyID) && stateManager.HasState(enemyID))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         StateMachine.Initialize(new EnemyPatrolState(this));
     }
 

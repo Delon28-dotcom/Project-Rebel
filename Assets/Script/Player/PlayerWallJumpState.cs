@@ -8,12 +8,11 @@ public class PlayerWallJumpState : PlayerState
 
     public override void Enter()
     {
-        // Memanggil fungsi Enter bawaan (opsional, tergantung isi PlayerState Anda)
         base.Enter(); 
         
-        // KUNCI UTAMA: 
-        // X = 0f (Karakter TIDAK akan terpental ke belakang)
-        // Y = Mengambil nilai "wallJumpUpForce" yang sudah Anda atur di Inspector!
+        player.anim.Play("Jump");
+        player.PlaySound(player.wallJumpSound);
+
         player.rb.linearVelocity = new Vector2(0f, player.wallJumpUpForce);
     }
 

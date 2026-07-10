@@ -8,6 +8,16 @@ public class RoomTransitionManager : MonoBehaviour
     [SerializeField] private CameraManager cameraManager;
     private string currentRoom = "";
 
+    private void Awake()
+    {
+        ServiceLocator.Register(this);
+    }
+
+    private void OnDestroy()
+    {
+        ServiceLocator.Unregister<RoomTransitionManager>();
+    }
+
     private void Start()
     {
         // Dipanggil saat game pertama kali dimulai dari Main Menu
@@ -100,7 +110,7 @@ public class RoomTransitionManager : MonoBehaviour
 
     private void SetupCameraConfiner()
     {
-        CameraConfinerProvider provider = FindFirstObjectByType<CameraConfinerProvider>();
+        CameraConfinerProvider provider = ServiceLocator.Get<CameraConfinerProvider>(false);
         if (provider != null)
         {
             cameraManager.SetConfiner(provider.confiner);
@@ -109,7 +119,7 @@ public class RoomTransitionManager : MonoBehaviour
 
     private void ResetParallax()
     {
-        ParallaxManager parallax = FindFirstObjectByType<ParallaxManager>();
+        ParallaxManager parallax = ServiceLocator.Get<ParallaxManager>(false);
         if (parallax != null)
         {
             parallax.Initialize(cameraManager.camTransform);

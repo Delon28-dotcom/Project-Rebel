@@ -13,8 +13,9 @@ public class PlayerSpellcastState : PlayerState
         // Hentikan karakter saat merapal mantra
         player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
         
-        // Pemicu animasi Casting
-        player.anim.SetBool("isCasting", true);
+        // Pemicu animasi Casting langsung
+        player.anim.Play("Heal");
+        player.PlaySound(player.spellcastSound);
 
         // Eksekusi mantra teleport (bisa juga dipindah ke Animation Event jika mau)
         player.magic.CastSpell();
@@ -24,7 +25,7 @@ public class PlayerSpellcastState : PlayerState
 
     public override void Exit()
     {
-        player.anim.SetBool("isCasting", false);
+        base.Exit();
     }
 
     public override void LogicUpdate()

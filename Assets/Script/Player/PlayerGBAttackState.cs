@@ -1,0 +1,77 @@
+using UnityEngine;
+
+public class PlayerGBAttackState : PlayerState
+{
+    private float safeTimer;
+    private int comboStep;
+    private bool comboRequested;
+
+    public PlayerGBAttackState(Player player) : base(player) { }
+
+    public override void Enter()
+    {
+        base.Enter();
+        comboStep = 1;
+        comboRequested = false;
+        player.GBPressed = false; 
+
+        player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
+        
+        // Mainkan Heavy Attack / Guard Break 1 secara langsung
+        player.anim.Play("Attack GB 1");
+        player.PlaySound(player.attackGBSound);
+        
+        safeTimer = 0.8f; // Failsafe timer
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        comboStep = 1;
+        comboRequested = false;
+    }
+
+    public override void LogicUpdate()
+    {
+        // Deteksi klik tombol Guard Break lanjutan untuk combo berikutnya
+        if (player.GBPressed)
+        {
+            comboRequested = true;
+            player.GBPressed = false; // Konsumsi input
+        }
+
+        safeTimer -= Time.deltaTime;
+        if (safeTimer <= 0)
+        {
+            AttackAnimationFinished();
+        }
+    }
+
+    public override void AttackAnimationFinished()
+    {
+        if (comboRequested && comboStep < 3)
+        {
+            comboStep++;
+            comboRequested = false;
+            safeTimer = 0.8f;
+
+            if (comboStep == 2)
+            {
+                player.anim.Play("Attack GB 2");
+                player.PlaySound(player.attackGBSound);
+            }
+            else if (comboStep == 3)
+            {
+                player.anim.Play("Attack GB 3");
+                player.PlaySound(player.attackGBSound);
+            }
+            return;
+        }
+
+        // Jika combo selesai, kembali ke Idle/Move
+        if (Mathf.Abs(player.MoveInput.x) > 0.1f)
+            player.ChangeState(player.MoveState);
+        else
+            player.ChangeState(player.IdleState);
+    }
+}

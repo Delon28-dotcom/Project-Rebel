@@ -5660,6 +5660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   <Config>k__BackingField: {fileID: 11400000, guid: fb5fb6e9c0a489f40aa0669fbb975b37, type: 2}
+  enemyID: 
 --- !u!95 &1298242390
 Animator:
   serializedVersion: 7

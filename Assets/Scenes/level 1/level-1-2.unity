@@ -407,6 +407,7 @@ MonoBehaviour:
   lootPrefab: {fileID: 4884002441270101888, guid: 56598f1ca6d815a49acd67a268da7325, type: 3}
   lootTable:
   - {fileID: 11400000, guid: 2b265c0734bef3b40b28137ce213cb93, type: 2}
+  chestID: 
 --- !u!61 &563937718
 BoxCollider2D:
   m_ObjectHideFlags: 0
