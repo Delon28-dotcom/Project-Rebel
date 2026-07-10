@@ -9,6 +9,7 @@ public class PlayerJumpState : PlayerState
     public override void Enter()
     {
         player.anim.Play("Jump");
+        player.PlaySound(player.jumpSound);
 
         if (player.isGrounded)
         {
@@ -19,7 +20,20 @@ public class PlayerJumpState : PlayerState
 
     public override void LogicUpdate()
     {
-        // ========================================================
+        /* NONAKTIFKAN SEMENTARA: DETEKSI LEDGE HANG
+        // 0. DETEKSI LEDGE HANG (Bergantung di Tepian)
+        // Mengecek apakah ada dinding di depan badan, tapi tidak ada dinding di depan kepala
+        Vector2 headWallCheckPos = new Vector2(player.wallCheck.position.x, player.headCheck.position.y);
+        bool isLedgeDetected = player.IsTouchingWall && 
+                               !Physics2D.OverlapCircle(headWallCheckPos, player.wallCheckRadius, player.groundLayer);
+        
+        if (isLedgeDetected && player.rb.linearVelocity.y < 0.1f)
+        {
+            player.ChangeState(player.LedgeHangState);
+            return;
+        }
+        */
+
         // 1. TRANSISI KE WALL SLIDE (Fitur Baru Ep 21)
         // Syarat: Di udara + Nempel dinding + Gerakan jatuh (Y < 0) + Tekan arah ke dinding
         // ========================================================
@@ -50,11 +64,18 @@ public class PlayerJumpState : PlayerState
         // Cek aksi serangan/sihir di udara
         if (player.AttackPressed)
         {
-            player.ChangeState(player.AttackState);
+            player.ChangeState(player.JumpAttackState);
+            return;
+        }
+        else if (player.GBPressed)
+        {
+            player.ChangeState(player.GBJumpAttackState);
+            return;
         }
         else if (player.SpellcastPressed)
         {
             player.ChangeState(player.SpellcastState);
+            return;
         }
     }
 

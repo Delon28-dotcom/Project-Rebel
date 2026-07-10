@@ -18,7 +18,8 @@ public class PlayerDamagedState : PlayerState
 
         Debug.Log("<color=cyan>ANIMASI TERLUKA HARUSNYA MAIN SEKARANG!</color>");
         
-        anim.SetBool("isDamaged", true);
+        player.anim.Play("Hurt");
+        player.PlaySound(player.hurtSound);
         
         knockbackDuration = damage.knockbackDuration;
         rb.linearVelocity = new Vector2(knockbackVelocity, rb.linearVelocity.y);
@@ -46,6 +47,5 @@ public class PlayerDamagedState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        anim.SetBool("isDamaged", false);
     }
 }

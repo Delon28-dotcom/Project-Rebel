@@ -5,6 +5,7 @@ public static class BootstrapLoader
 {
     private const string BOOTSTRAP_SCENE = "Bootstrap";
     private const string MAIN_MENU = "Main Menu";
+    private static bool isBootstrapLoading = false;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Init()
@@ -17,8 +18,10 @@ public static class BootstrapLoader
     {
         if (scene.name == MAIN_MENU) return;
 
-        if (!SceneManager.GetSceneByName(BOOTSTRAP_SCENE).isLoaded)
+        // Cegah race condition saat multiple scenes dimuat additif di Editor sekaligus
+        if (!SceneManager.GetSceneByName(BOOTSTRAP_SCENE).isLoaded && !isBootstrapLoading)
         {
+            isBootstrapLoading = true;
             SceneManager.LoadSceneAsync(BOOTSTRAP_SCENE, LoadSceneMode.Additive);
         }
     }

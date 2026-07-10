@@ -2,7 +2,137 @@ fileFormatVersion: 2
 guid: a64a9efb4b6f04243ad14d32043024b3
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack
+    second: {fileID: 7400000, guid: 3a18a7ea2c2a53243b22dd5a7f251043, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack 1
+    second: {fileID: 7400000, guid: 4a72380fca212494898e524f64ad50fc, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack 2
+    second: {fileID: 7400000, guid: 550704e640cb22e4fb9c482a33757db2, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack 3
+    second: {fileID: 7400000, guid: 9bb16d0f2951069499fca1b9f3fe53cd, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack GB 1
+    second: {fileID: 7400000, guid: e53b6e2238861b840959586e74870a35, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack GB 2
+    second: {fileID: 7400000, guid: df87a5797e7109d47af6bb948799b8f0, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack GB 3
+    second: {fileID: 7400000, guid: 94ac9895c95f1c34ea1a3b49a6ca00df, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Attack gb
+    second: {fileID: 7400000, guid: 350d856860aaa2a4a88425c605dc78d6, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Climb
+    second: {fileID: 7400000, guid: e9837fafc4287f74da41639e8fb6c879, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Dash
+    second: {fileID: 7400000, guid: cdd937edbbfcf114f919d81bf86149d5, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Death
+    second: {fileID: 7400000, guid: 8c1c9069f4dd8da468f389be898b49a1, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Fall
+    second: {fileID: 7400000, guid: 9bdb8abf290d5ab41ab707f702b98c30, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Hang
+    second: {fileID: 7400000, guid: c21eb1cd7c76e7a4eb8e81f7433de88c, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Hang Idle
+    second: {fileID: 7400000, guid: 2fdcfc3b9eb0d6749b64a09c071f9ae7, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Heal
+    second: {fileID: 7400000, guid: 637d87fc7008c714ca7d0415a0d9e226, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Hurt
+    second: {fileID: 7400000, guid: cc32806a26d07404fbc98620b1c930c0, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Idle
+    second: {fileID: 7400000, guid: 24a2ffe3e8af70143b76381d18eec2b1, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Jump
+    second: {fileID: 7400000, guid: bb49344b260ce274a8e7e9dc7e9d3fd0, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Jump Attack
+    second: {fileID: 7400000, guid: eb86e18f9f867ae46a8240f364b3bbe3, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Ledge Climb
+    second: {fileID: 7400000, guid: 60af802e0fc9d784d87cbb3da10aad48, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Run
+    second: {fileID: 7400000, guid: 6667e815f98b8e747b4da78e7e5b0033, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Start Climb
+    second: {fileID: 7400000, guid: 839c650bf4b044a48b4318798636da59, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Ult
+    second: {fileID: 7400000, guid: 6e8adaadfeae27d488cd40b26ab123d7, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Walk
+    second: {fileID: 7400000, guid: 64bcff20d2901e7428aab1a13f62a0cb, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Wall Slide
+    second: {fileID: 7400000, guid: 058f751af2e91aa4abce3e55463219a9, type: 2}
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: crouch
+    second: {fileID: 7400000, guid: c984c47db92737c44a5bcba537dd4b3a, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -102,7 +232,7 @@ ScriptedImporter:
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639184135140045252
+  platformSettingsDirtyTick: 639190457539642354
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -2603,6 +2733,18 @@ ScriptedImporter:
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
   - name: WebGL
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Windows Store Apps
     overridden: 0
     ignorePlatformSupport: 0
     maxTextureSize: 16384

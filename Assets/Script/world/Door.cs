@@ -7,11 +7,14 @@ public class Door : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        RoomTransitionManager manager = collision.GetComponent<RoomTransitionManager>();
-
-        if (manager != null)
+        if (collision.CompareTag("Player"))
         {
-            manager.EnterRoom(targetScene, spawnID);
+            RoomTransitionManager manager = ServiceLocator.Get<RoomTransitionManager>(false);
+
+            if (manager != null)
+            {
+                manager.EnterRoom(targetScene, spawnID);
+            }
         }
     }
 }

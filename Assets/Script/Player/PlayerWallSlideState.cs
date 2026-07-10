@@ -5,10 +5,10 @@ public class PlayerWallSlideState : PlayerState
     private float wallSlideSpeed = -2f; 
     
     // ==========================================
-    // KONTROL JARAK DINDING
+    // KONTROL JARAK VISUAL DARI DINDING
+    // Semakin besar nilainya, semakin jauh sprite didorong menjauh dari dinding (mencegah amblas)
     // ==========================================
-    private float offsetDindingKanan = 0.1f; 
-    private float offsetDindingKiri = -0.1f;  
+    private float wallVisualOffset = 0.65f; 
 
     public PlayerWallSlideState(Player player) : base(player)
     {
@@ -16,17 +16,12 @@ public class PlayerWallSlideState : PlayerState
 
     public override void Enter()
     {
-        player.anim.SetBool("IsWallSliding", true);
+        player.anim.Play("Wall Slide");
         
-        // Terapkan geseran yang berbeda tergantung karakter sedang menghadap mana
-        if (player.facingDirection == 1) 
-        {
-            player.anim.transform.localPosition = new Vector3(offsetDindingKanan, 0f, 0f);
-        }
-        else 
-        {
-            player.anim.transform.localPosition = new Vector3(offsetDindingKiri, 0f, 0f);
-        }
+        // Karena parent GameObject di-flip skala X-nya ketika menghadap kiri,
+        // posisi X negatif lokal akan selalu mendorong sprite ke belakang (menjauhi dinding)
+        float targetX = -wallVisualOffset;
+        player.anim.transform.localPosition = new Vector3(targetX, player.InitialSpriteLocalY, 0f);
     }
 
     public override void LogicUpdate()
@@ -63,8 +58,7 @@ public class PlayerWallSlideState : PlayerState
 
     public override void Exit()
     {
-        player.anim.SetBool("IsWallSliding", false);
-        // Kembalikan visual ke tengah
-        player.anim.transform.localPosition = Vector3.zero;
+        // Kembalikan visual ke tengah sesuai dengan offset awal Anda
+        player.anim.transform.localPosition = new Vector3(0f, player.InitialSpriteLocalY, 0f);
     }
 }

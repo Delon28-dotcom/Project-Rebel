@@ -14,6 +14,12 @@ public class CameraManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         confiner = vcam.GetComponent<CinemachineConfiner2D>();
+        ServiceLocator.Register(this);
+    }
+
+    private void OnDestroy()
+    {
+        ServiceLocator.Unregister<CameraManager>();
     }
 
     public void SetConfiner(Collider2D newConfiner)

@@ -17,15 +17,16 @@ public class PlayerAttackState : PlayerState
 
         player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
         
-        // Pemicu Attack 1
-        player.anim.SetBool("isAttacking", true);
+        // Pemicu Attack 1 secara langsung
+        player.anim.Play("Attack 1");
+        player.PlaySound(player.attack1Sound);
         
         safeTimer = 0.8f; 
     }
 
     public override void Exit()
     {
-        player.anim.SetBool("isAttacking", false);
+        base.Exit();
         comboStep = 1;
         comboRequested = false;
     }
@@ -57,14 +58,16 @@ public class PlayerAttackState : PlayerState
             comboRequested = false; // Reset permintaan
             safeTimer = 0.8f; // Reset waktu darurat untuk animasi baru
 
-            // Mainkan animasi sesuai urutan combo
+            // Mainkan animasi dan suara sesuai urutan combo secara langsung
             if (comboStep == 2)
             {
-                player.anim.SetTrigger("Attack2");
+                player.anim.Play("Attack 2");
+                player.PlaySound(player.attack2Sound);
             }
             else if (comboStep == 3)
             {
-                player.anim.SetTrigger("Attack3");
+                player.anim.Play("Attack 3");
+                player.PlaySound(player.attack3Sound);
             }
             
             return; // Hentikan kode di sini agar JANGAN keluar dari AttackState!

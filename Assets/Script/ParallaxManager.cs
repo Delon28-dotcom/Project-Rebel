@@ -5,6 +5,16 @@ public class ParallaxManager : MonoBehaviour
     private Transform camTransform;
     // ... (Variabel layer parallax, dll yang sudah ada sebelumnya)
 
+    private void Awake()
+    {
+        ServiceLocator.Register(this);
+    }
+
+    private void OnDestroy()
+    {
+        ServiceLocator.Unregister<ParallaxManager>();
+    }
+
     // Sebelumnya bernama Start()
     public void Initialize(Transform cameraTransform)
     {
