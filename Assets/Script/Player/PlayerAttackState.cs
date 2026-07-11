@@ -21,6 +21,13 @@ public class PlayerAttackState : PlayerState
         player.anim.Play("Attack 1");
         player.PlaySound(player.attack1Sound);
         
+        // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
+        if (player.combat != null)
+        {
+            player.combat.hasDealtDamageThisSwing = false;
+            player.combat.Attack();
+        }
+        
         safeTimer = 0.8f; 
     }
 
@@ -58,16 +65,24 @@ public class PlayerAttackState : PlayerState
             comboRequested = false; // Reset permintaan
             safeTimer = 0.8f; // Reset waktu darurat untuk animasi baru
 
+            // Reset flag damage swing
+            if (player.combat != null)
+            {
+                player.combat.hasDealtDamageThisSwing = false;
+            }
+
             // Mainkan animasi dan suara sesuai urutan combo secara langsung
             if (comboStep == 2)
             {
                 player.anim.Play("Attack 2");
                 player.PlaySound(player.attack2Sound);
+                if (player.combat != null) player.combat.Attack();
             }
             else if (comboStep == 3)
             {
                 player.anim.Play("Attack 3");
                 player.PlaySound(player.attack3Sound);
+                if (player.combat != null) player.combat.Attack();
             }
             
             return; // Hentikan kode di sini agar JANGAN keluar dari AttackState!

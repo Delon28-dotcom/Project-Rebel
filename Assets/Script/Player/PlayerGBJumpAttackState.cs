@@ -12,6 +12,13 @@ public class PlayerGBJumpAttackState : PlayerState
         player.GBPressed = false;
         player.anim.Play("Attack gb"); // Memainkan animasi Gunblade udara (case-sensitive)
         player.PlaySound(player.attackGBSound);
+
+        // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
+        if (player.combat != null)
+        {
+            player.combat.hasDealtDamageThisSwing = false;
+            player.combat.AttackGB();
+        }
         
         safeTimer = 0.5f; // Durasi total tebasan Gunblade udara
     }

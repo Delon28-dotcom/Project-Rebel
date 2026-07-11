@@ -13,22 +13,36 @@ public class PlayerFallState : PlayerState
     public override void LogicUpdate()
     {
         /* NONAKTIFKAN SEMENTARA: DETEKSI LEDGE HANG
-        Vector2 headWallCheckPos = new Vector2(player.wallCheck.position.x, player.headCheck.position.y);
-        bool isLedgeDetected = player.IsTouchingWall && 
-                               !Physics2D.OverlapCircle(headWallCheckPos, player.wallCheckRadius, player.groundLayer);
-        
-        if (isLedgeDetected && player.rb.linearVelocity.y < 0.1f)
+        // 0. DETEKSI LEDGE HANG (Referensi AlexDev)
+        if (player.rb.linearVelocity.y < 0.1f)
         {
-            player.ChangeState(player.LedgeHangState);
-            return;
+            Vector2 hangPos, climbPos;
+            if (player.CheckForLedge(out hangPos, out climbPos))
+            {
+                player.LedgeHangPos = hangPos;
+                player.LedgeClimbPos = climbPos;
+                player.ChangeState(player.LedgeHangState);
+                return;
+            }
         }
         */
 
-        // 1. Transisi ke Wall Slide jika menempel dinding saat jatuh
-        if (player.IsTouchingWall && Mathf.Abs(player.MoveInput.x) > 0.1f && Mathf.Sign(player.MoveInput.x) == player.facingDirection)
+        // 1. Transisi ke Wall Slide atau Climb jika menempel dinding saat jatuh
+        if (player.IsTouchingWall)
         {
-            player.ChangeState(player.WallSlideState);
-            return;
+            bool isPressingWall = Mathf.Abs(player.MoveInput.x) > 0.1f && Mathf.Sign(player.MoveInput.x) == player.facingDirection;
+            bool isPressingClimb = Mathf.Abs(player.MoveInput.y) > 0.1f;
+
+            if (isPressingClimb)
+            {
+                player.ChangeState(player.ClimbState);
+                return;
+            }
+            else if (isPressingWall)
+            {
+                player.ChangeState(player.WallSlideState);
+                return;
+            }
         }
 
         // 2. Jika mendarat di tanah
@@ -47,6 +61,13 @@ public class PlayerFallState : PlayerState
         else if (player.GBPressed)
         {
             player.ChangeState(player.GBJumpAttackState);
+            return;
+        }
+
+        // 4. CEK AIR DASH
+        if (player.RollPressed && !player.hasAirDashed)
+        {
+            player.ChangeState(player.AirDashState);
             return;
         }
     }

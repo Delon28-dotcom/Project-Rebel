@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class PlayerLedgeClimbState : PlayerState
 {
-    private float climbDuration = 0.8f; // Durasi total animasi Ledge Climb Anda
     private float timer;
 
     public PlayerLedgeClimbState(Player player) : base(player) { }
@@ -11,19 +10,23 @@ public class PlayerLedgeClimbState : PlayerState
     {
         base.Enter();
         player.anim.Play("Ledge Climb"); // Memainkan animasi panjat
+        
+        // Kembalikan kecepatan pemutaran animasi ke normal
+        player.anim.speed = 1f;
+        
         player.PlaySound(player.climbSound);
 
         // Kunci posisi pemain di tempat saat memanjat
         player.rb.gravityScale = 0f;
         player.rb.linearVelocity = Vector2.zero;
 
-        // Ubah collider menjadi trigger agar tidak bertabrakan dengan sudut dinding saat proses memanjat
-        if (player.playerCollider != null)
-        {
-            player.playerCollider.isTrigger = true;
-        }
+        // Geser visual sprite secara terpisah agar animasi panjat sejajar
+        // (Tidak dikali facingDirection karena parent scale X sudah menangani mirroring otomatis)
+        float spriteX = player.ledgeClimbVisualOffset.x;
+        float spriteY = player.InitialSpriteLocalY + player.ledgeClimbVisualOffset.y;
+        player.anim.transform.localPosition = new Vector3(spriteX, spriteY, 0f);
 
-        timer = climbDuration;
+        timer = player.ledgeClimbDuration;
     }
 
     public override void Exit()
@@ -33,11 +36,8 @@ public class PlayerLedgeClimbState : PlayerState
         player.rb.gravityScale = player.normalGravity;
         player.rb.linearVelocity = Vector2.zero; // Hentikan momentum kecepatan sisa
 
-        // Kembalikan collider menjadi solid kembali
-        if (player.playerCollider != null)
-        {
-            player.playerCollider.isTrigger = false;
-        }
+        // Kembalikan visual ke tengah
+        player.anim.transform.localPosition = new Vector3(0f, player.InitialSpriteLocalY, 0f);
     }
 
     public override void LogicUpdate()
@@ -46,13 +46,14 @@ public class PlayerLedgeClimbState : PlayerState
 
         if (timer <= 0)
         {
-            // Geser posisi fisik pemain ke atas platform setelah selesai memanjat
-            float climbOffsetHeight = 2.5f;   // Tinggi platform di atas titik gantung
-            float climbOffsetForward = 1.0f;  // Jarak melangkah ke depan
+            // Teleportasi presisi menggunakan koordinat platform yang dikunci di LedgeClimbPos (Referensi AlexDev)
+            player.rb.position = player.LedgeClimbPos;
 
-            // Gunakan rb.position untuk teleportasi Rigidbody secara aman di Unity
-            Vector2 targetPos = (Vector2)player.transform.position + new Vector2(player.facingDirection * climbOffsetForward, climbOffsetHeight);
-            player.rb.position = targetPos;
+            // Paksa pembaruan posisi transform fisik agar koordinat groundCheck sinkron seketika
+            Physics2D.SyncTransforms();
+
+            // Paksa pengecekan ground secara langsung agar isGrounded bernilai true semenjak frame ini
+            player.CheckGrounded();
 
             // Kembali ke state diam
             player.ChangeState(player.IdleState);

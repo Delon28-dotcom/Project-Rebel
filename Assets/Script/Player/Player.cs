@@ -39,6 +39,8 @@ public class Player : MonoBehaviour
 
     [Header("Wall Jump Settings")] // TAMBAHAN BARU
     public float wallJumpUpForce = 15f; // Angka ini muncul di Inspector
+    public float wallJumpHorizontalForce = 8f;
+    public float wallJumpDuration = 0.15f;
 
     [Header("Gravity Variables")]
     public float normalGravity = 6f;
@@ -67,6 +69,33 @@ public class Player : MonoBehaviour
     public Transform headCheck;
     public float headCheckRadius = 0.2f;
 
+    [Header("Wall Slide & Climb Settings")]
+    public float wallSlideSpeed = -2f;
+    public float wallSlideVisualOffset = 0.65f;
+    public float climbSpeed = 3f;
+    public float climbVisualOffset = 0.45f;
+
+    [Header("Ledge Climb Offsets (AlexDev)")]
+    public Vector2 ledgeClimbOffset1 = new Vector2(0.3f, 1.8f);
+    public Vector2 ledgeClimbOffset2 = new Vector2(0.5f, 1.3f);
+    public float ledgeCheckDistance = 1.0f;
+    public float ledgeCheckHeightBuffer = 1.5f; // Tinggi buffer agar raycast vertikal mulai di atas platform
+    public float ledgeHangDuration = 0.15f; // Jeda gantung sebelum memanjat otomatis
+    public float ledgeClimbDuration = 0.8f;  // Durasi animasi memanjat
+    
+    [Header("Ledge Climb Visual Offsets")]
+    public Vector2 ledgeHangVisualOffset = new Vector2(0f, 0f);
+    public Vector2 ledgeHangIdleVisualOffset = new Vector2(0f, 0f); // Offset visual khusus untuk Hang Idle
+    public Vector2 ledgeClimbVisualOffset = new Vector2(0f, 0f);
+
+    [Header("Air Dash Settings")]
+    public float airDashSpeed = 15f;
+    public float airDashDuration = 0.2f;
+    public bool hasAirDashed { get; set; }
+
+    public Vector2 LedgeHangPos { get; set; }
+    public Vector2 LedgeClimbPos { get; set; }
+
     // --- FSM STATES ---
     public PlayerState CurrentState { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
@@ -85,6 +114,8 @@ public class Player : MonoBehaviour
     public PlayerJumpAttackState JumpAttackState { get; private set; }
     public PlayerGBJumpAttackState GBJumpAttackState { get; private set; }
     public PlayerUltState UltState { get; private set; }
+    public PlayerClimbState ClimbState { get; private set; }
+    public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDamagedState damagedState;
     public PlayerDeathState deathState;
 
@@ -135,6 +166,8 @@ public class Player : MonoBehaviour
         JumpAttackState = new PlayerJumpAttackState(this);
         GBJumpAttackState = new PlayerGBJumpAttackState(this);
         UltState = new PlayerUltState(this);
+        ClimbState = new PlayerClimbState(this);
+        AirDashState = new PlayerAirDashState(this);
         damagedState = new PlayerDamagedState(this);
         deathState = new PlayerDeathState(this);
         ServiceLocator.Register(this);
@@ -166,8 +199,8 @@ public class Player : MonoBehaviour
     {
         if (anim == null || playerCollider == null || headCheck == null) return;
         
-        // BYPASS: PAKSA WALL JUMP DARI STATE MANAPUN
-        if (JumpPressed && IsTouchingWall && !isGrounded)
+        // BYPASS: PAKSA WALL JUMP DARI STATE MANAPUN (Kecuali Ledge Hang & Climb)
+        if (JumpPressed && IsTouchingWall && !isGrounded && CurrentState != LedgeHangState && CurrentState != LedgeClimbState)
         {
             ChangeState(WallJumpState);
             JumpPressed = false; 
@@ -231,9 +264,13 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void CheckGrounded()
+    public void CheckGrounded()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        if (isGrounded)
+        {
+            hasAirDashed = false;
+        }
     }
 
     private void CheckForWalls()
@@ -246,6 +283,12 @@ public class Player : MonoBehaviour
 
     public void ApplyVariableGravity()
     {
+        // Jangan ubah/terapkan gravitasi jika sedang menggantung, memanjat, meluncur, atau menempel dinding
+        if (CurrentState == LedgeHangState || CurrentState == LedgeClimbState || CurrentState == ClimbState || CurrentState == WallSlideState)
+        {
+            return;
+        }
+
         if (rb.linearVelocity.y < -0.1f) rb.gravityScale = fallGravity;
         else if (rb.linearVelocity.y > 0.1f) rb.gravityScale = jumpGravity;
         else rb.gravityScale = normalGravity;
@@ -294,6 +337,42 @@ public class Player : MonoBehaviour
     public void OnCrouch(InputValue value) { CrouchPressed = value.isPressed; }
     public void OnLeftShoulder(InputValue value) { if (value.isPressed) magic.PreviousSpell(); }
     public void OnRightShoulder(InputValue value) { if (value.isPressed) magic.NextSpell(); }
+
+    public bool CheckForLedge(out Vector2 hangPos, out Vector2 climbPos)
+    {
+        hangPos = Vector2.zero;
+        climbPos = Vector2.zero;
+
+        // 1. Raycast horizontal ke depan mencari dinding
+        Vector2 dir = new Vector2(facingDirection, 0f);
+        RaycastHit2D wallHit = Physics2D.Raycast(wallCheck.position, dir, ledgeCheckDistance, groundLayer);
+
+        if (wallHit)
+        {
+            // Gunakan koordinat X titik tabrakan secara langsung (lebih akurat)
+            float wallX = wallHit.point.x;
+            
+            // Raycast vertikal dimulai dari atas kepala (ditambah buffer tinggi agar tidak mulai di dalam collider platform)
+            Vector2 verticalRayStart = new Vector2(wallX + (0.05f * facingDirection), headCheck.position.y + ledgeCheckHeightBuffer);
+            float rayLength = ledgeCheckHeightBuffer + (headCheck.position.y - wallCheck.position.y) + 1f;
+            RaycastHit2D ledgeHit = Physics2D.Raycast(verticalRayStart, Vector2.down, rayLength, groundLayer);
+
+            if (ledgeHit)
+            {
+                // Sudut platform yang presisi
+                Vector2 ledgeCorner = new Vector2(wallX, ledgeHit.point.y);
+
+                // Posisi Snap 1 (Gantung fisik Rigidbody)
+                hangPos = new Vector2(ledgeCorner.x - (facingDirection * ledgeClimbOffset1.x), ledgeCorner.y - ledgeClimbOffset1.y);
+
+                // Posisi Snap 2 (Pendaratan fisik Rigidbody)
+                climbPos = new Vector2(ledgeCorner.x + (facingDirection * ledgeClimbOffset2.x), ledgeCorner.y + ledgeClimbOffset2.y);
+                
+                return true;
+            }
+        }
+        return false;
+    }
 
     private void OnDrawGizmosSelected()
     {

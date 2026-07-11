@@ -21,30 +21,38 @@ public class PlayerJumpState : PlayerState
     public override void LogicUpdate()
     {
         /* NONAKTIFKAN SEMENTARA: DETEKSI LEDGE HANG
-        // 0. DETEKSI LEDGE HANG (Bergantung di Tepian)
-        // Mengecek apakah ada dinding di depan badan, tapi tidak ada dinding di depan kepala
-        Vector2 headWallCheckPos = new Vector2(player.wallCheck.position.x, player.headCheck.position.y);
-        bool isLedgeDetected = player.IsTouchingWall && 
-                               !Physics2D.OverlapCircle(headWallCheckPos, player.wallCheckRadius, player.groundLayer);
-        
-        if (isLedgeDetected && player.rb.linearVelocity.y < 0.1f)
+        // 0. DETEKSI LEDGE HANG (Referensi AlexDev)
+        if (player.rb.linearVelocity.y < 0.1f)
         {
-            player.ChangeState(player.LedgeHangState);
-            return;
+            Vector2 hangPos, climbPos;
+            if (player.CheckForLedge(out hangPos, out climbPos))
+            {
+                player.LedgeHangPos = hangPos;
+                player.LedgeClimbPos = climbPos;
+                player.ChangeState(player.LedgeHangState);
+                return;
+            }
         }
         */
 
-        // 1. TRANSISI KE WALL SLIDE (Fitur Baru Ep 21)
-        // Syarat: Di udara + Nempel dinding + Gerakan jatuh (Y < 0) + Tekan arah ke dinding
+        // 1. TRANSISI KE WALL SLIDE ATAU CLIMB
+        // Syarat: Di udara + Nempel dinding + Gerakan jatuh (Y < 0)
         // ========================================================
-        if (!player.isGrounded && 
-            player.IsTouchingWall && 
-            player.rb.linearVelocity.y < -0.1f && 
-            Mathf.Sign(player.MoveInput.x) == player.facingDirection && 
-            Mathf.Abs(player.MoveInput.x) > 0.1f)
+        if (!player.isGrounded && player.IsTouchingWall && player.rb.linearVelocity.y < -0.1f)
         {
-            player.ChangeState(player.WallSlideState);
-            return;
+            bool isPressingWall = Mathf.Sign(player.MoveInput.x) == player.facingDirection && Mathf.Abs(player.MoveInput.x) > 0.1f;
+            bool isPressingClimb = Mathf.Abs(player.MoveInput.y) > 0.1f;
+
+            if (isPressingClimb)
+            {
+                player.ChangeState(player.ClimbState);
+                return;
+            }
+            else if (isPressingWall)
+            {
+                player.ChangeState(player.WallSlideState);
+                return;
+            }
         }
 
         // 2. CEK WALL JUMP LOMPATAN ULANG
@@ -75,6 +83,13 @@ public class PlayerJumpState : PlayerState
         else if (player.SpellcastPressed)
         {
             player.ChangeState(player.SpellcastState);
+            return;
+        }
+
+        // 4. CEK AIR DASH
+        if (player.RollPressed && !player.hasAirDashed)
+        {
+            player.ChangeState(player.AirDashState);
             return;
         }
     }
