@@ -553,7 +553,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Damage
   player: {fileID: 1788612056}
   health: {fileID: 506407607}
-  knockbackForce: 20
+  knockbackForce: 10
   knockbackDuration: 0.2
 --- !u!212 &506407604
 SpriteRenderer:
