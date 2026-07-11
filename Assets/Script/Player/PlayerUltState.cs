@@ -16,6 +16,14 @@ public class PlayerUltState : PlayerState
 
         // Hentikan karakter total saat mengeluarkan jurus ulti
         player.rb.linearVelocity = Vector2.zero;
+
+        // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
+        if (player.combat != null)
+        {
+            player.combat.hasDealtDamageThisSwing = false;
+            player.combat.AttackUlt();
+        }
+
         timer = ultDuration;
     }
 

@@ -20,6 +20,13 @@ public class PlayerGBAttackState : PlayerState
         // Mainkan Heavy Attack / Guard Break 1 secara langsung
         player.anim.Play("Attack GB 1");
         player.PlaySound(player.attackGBSound);
+
+        // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
+        if (player.combat != null)
+        {
+            player.combat.hasDealtDamageThisSwing = false;
+            player.combat.AttackGB();
+        }
         
         safeTimer = 0.8f; // Failsafe timer
     }
@@ -55,15 +62,23 @@ public class PlayerGBAttackState : PlayerState
             comboRequested = false;
             safeTimer = 0.8f;
 
+            // Reset flag damage swing
+            if (player.combat != null)
+            {
+                player.combat.hasDealtDamageThisSwing = false;
+            }
+
             if (comboStep == 2)
             {
                 player.anim.Play("Attack GB 2");
                 player.PlaySound(player.attackGBSound);
+                if (player.combat != null) player.combat.AttackGB();
             }
             else if (comboStep == 3)
             {
                 player.anim.Play("Attack GB 3");
                 player.PlaySound(player.attackGBSound);
+                if (player.combat != null) player.combat.AttackGB();
             }
             return;
         }

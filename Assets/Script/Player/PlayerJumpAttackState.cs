@@ -12,6 +12,13 @@ public class PlayerJumpAttackState : PlayerState
         player.AttackPressed = false;
         player.anim.Play("Jump Attack");
         player.PlaySound(player.jumpAttackSound);
+
+        // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
+        if (player.combat != null)
+        {
+            player.combat.hasDealtDamageThisSwing = false;
+            player.combat.Attack();
+        }
         
         safeTimer = 0.5f; // Durasi total tebasan udara
     }

@@ -1,0 +1,33 @@
+* [33m09079ef[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdelonlvl3[m[33m, [m[1;31morigin/atha[m[33m)[m update level 3-3
+*   [33m4c6941c[m merge and solve conflicts
+[32m|[m[33m\[m  
+[32m|[m * [33m9cbfbce[m[33m ([m[1;31morigin/delonlvl3[m[33m)[m player script update
+* [33m|[m [33m9063647[m add level 3
+* [33m|[m [33m06b3b39[m change background and add pipe obstacle
+[33m|[m[33m/[m  
+* [33mb7b582a[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m sprite update
+* [33md129885[m sierra my
+*   [33m89dbf73[m Merge branch 'main' of https://github.com/Delon28-dotcom/Project-Rebel
+[34m|[m[35m\[m  
+[34m|[m * [33mc0511e2[m update
+* [35m|[m [33m067d6df[m Merge branch 'main' of https://github.com/Delon28-dotcom/Project-Rebel
+[36m|[m[35m\[m[35m|[m 
+[36m|[m * [33me7ec9ca[m base level
+* [1;31m|[m [33m4be86ed[m Merge branch 'main' of https://github.com/Delon28-dotcom/Project-Rebel
+[1;32m|[m[1;31m\[m[1;31m|[m 
+[1;32m|[m *   [33m5c1ff10[m Menyelesaikan merge conflict di EditorBuildSettings
+[1;32m|[m [1;34m|[m[1;35m\[m  
+[1;32m|[m [1;34m|[m * [33mdf79396[m create level 1
+[1;32m|[m * [1;35m|[m [33m9ff8b1f[m room transitions
+[1;32m|[m [1;35m|[m[1;35m/[m  
+[1;32m|[m * [33m3d3a109[m add player damage
+[1;32m|[m * [33m54d4ace[m add player damage
+[1;32m|[m * [33mdd8525a[m create enemy ai
+[1;32m|[m * [33m9133e10[m enemy update 1
+* [1;35m|[m [33ma8c67d5[m Merge branch 'main' of https://github.com/Delon28-dotcom/Project-Rebel
+[1;36m|[m[1;35m\[m[1;35m|[m 
+[1;36m|[m * [33m7319497[m mechanic update 2
+[1;36m|[m * [33me2bedb4[m mechanic update 1
+* [31m|[m [33m19a4d5a[m yayaya
+[31m|[m[31m/[m  
+* [33mf4966cc[m Initial check-in

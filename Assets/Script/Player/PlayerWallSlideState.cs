@@ -2,14 +2,6 @@ using UnityEngine;
 
 public class PlayerWallSlideState : PlayerState
 {
-    private float wallSlideSpeed = -2f; 
-    
-    // ==========================================
-    // KONTROL JARAK VISUAL DARI DINDING
-    // Semakin besar nilainya, semakin jauh sprite didorong menjauh dari dinding (mencegah amblas)
-    // ==========================================
-    private float wallVisualOffset = 0.65f; 
-
     public PlayerWallSlideState(Player player) : base(player)
     {
     }
@@ -18,9 +10,13 @@ public class PlayerWallSlideState : PlayerState
     {
         player.anim.Play("Wall Slide");
         
+        // Matikan gravitasi sementara agar kecepatan meluncur murni dikontrol oleh parameter
+        player.rb.gravityScale = 0f;
+        player.rb.linearVelocity = new Vector2(player.rb.linearVelocity.x, 0f);
+
         // Karena parent GameObject di-flip skala X-nya ketika menghadap kiri,
         // posisi X negatif lokal akan selalu mendorong sprite ke belakang (menjauhi dinding)
-        float targetX = -wallVisualOffset;
+        float targetX = -player.wallSlideVisualOffset;
         player.anim.transform.localPosition = new Vector3(targetX, player.InitialSpriteLocalY, 0f);
     }
 
@@ -48,16 +44,26 @@ public class PlayerWallSlideState : PlayerState
             player.ChangeState(player.JumpState); 
             return;
         }
+
+        // 4. Masuk ke memanjat jika menekan tombol arah Atas/Bawah
+        if (Mathf.Abs(player.MoveInput.y) > 0.1f)
+        {
+            player.ChangeState(player.ClimbState);
+            return;
+        }
     }
 
     public override void PhysicsUpdate()
     {
         // Tetap merosot ke bawah
-        player.rb.linearVelocity = new Vector2(0f, wallSlideSpeed);
+        player.rb.linearVelocity = new Vector2(0f, player.wallSlideSpeed);
     }
 
     public override void Exit()
     {
+        // Kembalikan gravitasi normal saat keluar dari slide
+        player.rb.gravityScale = player.normalGravity;
+
         // Kembalikan visual ke tengah sesuai dengan offset awal Anda
         player.anim.transform.localPosition = new Vector3(0f, player.InitialSpriteLocalY, 0f);
     }

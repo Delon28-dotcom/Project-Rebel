@@ -44,10 +44,50 @@ public class Enemy : MonoBehaviour
         StateMachine.Initialize(new EnemyPatrolState(this));
     }
 
+    private float highestFallY;
+    private bool wasInAir;
+
     private void Update()
     {
-        // Menggunakan null-conditional operator (?.), lebih ringkas dan tetap aman
         StateMachine.CurrentState?.LogicUpdate();
+
+        // LOGIKA JATUH MATI (5 TILE / 5 UNIT FISIKA)
+        if (Senses != null && RB != null)
+        {
+            bool inAir = Senses.IsAtCliff() && RB.linearVelocity.y < -0.1f;
+            if (inAir)
+            {
+                if (!wasInAir)
+                {
+                    highestFallY = transform.position.y;
+                    wasInAir = true;
+                }
+                else
+                {
+                    highestFallY = Mathf.Max(highestFallY, transform.position.y);
+                }
+            }
+            else if (wasInAir && RB.linearVelocity.y >= -0.1f)
+            {
+                // Mendarat! Hitung jarak jatuh
+                float fallDistance = highestFallY - transform.position.y;
+                if (fallDistance >= 5.0f)
+                {
+                    Health enemyHealth = GetComponentInChildren<Health>();
+                    if (enemyHealth == null)
+                    {
+                        enemyHealth = GetComponent<Health>();
+                    }
+
+                    if (enemyHealth != null && enemyHealth.health > 0)
+                    {
+                        // Jatuh terlalu tinggi (>= 5 unit/tile), langsung mati
+                        enemyHealth.ChangeHealth(-enemyHealth.health, transform.position);
+                    }
+                }
+                wasInAir = false;
+            }
+        }
     }
 
     private void FixedUpdate()

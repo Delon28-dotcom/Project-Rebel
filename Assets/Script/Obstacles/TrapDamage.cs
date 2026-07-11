@@ -28,45 +28,65 @@ public class TrapDamage : MonoBehaviour
     }
 
     private void ApplyHazardDamage(Collider2D other)
-{
-    if (cooldownTimer > 0) return;
-
-    if (other.CompareTag("Player"))
     {
-        Health playerHealth = other.GetComponentInChildren<Health>();
-        
-        Player player = other.GetComponent<Player>();
-        if (player == null)
-        {
-            player = other.GetComponentInParent<Player>();
-        }
+        if (cooldownTimer > 0) return;
 
-        // 1. Eksekusi pengurangan darah terlebih dahulu
-        if (playerHealth != null)
+        if (other.CompareTag("Player"))
         {
-            int nilaiKerusakan = gunakanAngkaPositif ? damageAmount : -damageAmount;
-            playerHealth.ChangeHealth(nilaiKerusakan, transform.position);
-            cooldownTimer = damageCooldown;
-        }
-
-        // 2. KOREKSI LOGIKA MUTLAK: Beri gerbang pengaman status
-        if (player != null && playerHealth != null)
-        {
-            // Ambil data dari komponen Health Anda. 
-            // Catatan: Jika skrip Health.cs Anda menggunakan properti atau fungsi untuk cek darah, 
-            // sesuaikan tulisan 'playerHealth.Health' di bawah dengan variabel darah di skrip Anda.
-            if (playerHealth.health > 0)
+            Health playerHealth = other.GetComponentInChildren<Health>();
+            
+            Player player = other.GetComponent<Player>();
+            if (player == null)
             {
-                // JIKA MASIH HIDUP: Silakan putar animasi hurt
-                player.ChangeState(player.damagedState);
+                player = other.GetComponentInParent<Player>();
             }
-            else
+
+            // 1. Eksekusi pengurangan darah terlebih dahulu
+            if (playerHealth != null)
             {
-                // JIKA DARAH <= 0: Biarkan skrip Health Anda yang memicu player.ChangeState(player.deadState)
-                // JANGAN timpa lagi dengan damagedState di sini!
-                Debug.Log("[Jebakan] Player telah binasa. Menyerahkan kendali kematian ke skrip Health.");
+                int nilaiKerusakan = gunakanAngkaPositif ? damageAmount : -damageAmount;
+                playerHealth.ChangeHealth(nilaiKerusakan, transform.position);
+                cooldownTimer = damageCooldown;
+            }
+
+            // 2. KOREKSI LOGIKA MUTLAK: Beri gerbang pengaman status
+            if (player != null && playerHealth != null)
+            {
+                if (playerHealth.health > 0)
+                {
+                    // JIKA MASIH HIDUP: Silakan putar animasi hurt
+                    player.ChangeState(player.damagedState);
+                }
+                else
+                {
+                    Debug.Log("[Jebakan] Player telah binasa. Menyerahkan kendali kematian ke skrip Health.");
+                }
+            }
+        }
+        else
+        {
+            // Cek apakah ini enemy
+            Enemy enemy = other.GetComponent<Enemy>();
+            if (enemy == null)
+            {
+                enemy = other.GetComponentInParent<Enemy>();
+            }
+
+            if (enemy != null)
+            {
+                Health enemyHealth = enemy.GetComponentInChildren<Health>();
+                if (enemyHealth == null)
+                {
+                    enemyHealth = enemy.GetComponent<Health>();
+                }
+
+                if (enemyHealth != null && enemyHealth.health > 0)
+                {
+                    // Jika musuh terkena trap, langsung binasa seketika
+                    enemyHealth.ChangeHealth(-enemyHealth.health, transform.position);
+                    cooldownTimer = damageCooldown;
+                }
             }
         }
     }
-}
 }
