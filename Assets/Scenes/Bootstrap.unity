@@ -1863,6 +1863,7 @@ GameObject:
   - component: {fileID: 1788612057}
   - component: {fileID: 1788612056}
   - component: {fileID: 1788612061}
+  - component: {fileID: 1788612062}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -1890,20 +1891,20 @@ MonoBehaviour:
   anim: {fileID: 506407606}
   playerCollider: {fileID: 1788612059}
   damage: {fileID: 506407603}
-  audioSource: {fileID: 0}
-  jumpSound: {fileID: 0}
-  wallJumpSound: {fileID: 0}
-  rollSound: {fileID: 0}
-  attack1Sound: {fileID: 0}
-  attack2Sound: {fileID: 0}
-  attack3Sound: {fileID: 0}
+  audioSource: {fileID: 1788612062}
+  jumpSound: {fileID: 8300000, guid: b96d9e9118f2f844891b619abf328992, type: 3}
+  wallJumpSound: {fileID: 8300000, guid: b96d9e9118f2f844891b619abf328992, type: 3}
+  rollSound: {fileID: 8300000, guid: ea1348d95e1078547972098da10fb72f, type: 3}
+  attack1Sound: {fileID: 8300000, guid: dbd450eae5329fa4c8d5fe27ac7d2221, type: 3}
+  attack2Sound: {fileID: 8300000, guid: 575846d38c1ff6744846d40c7dbfe8ad, type: 3}
+  attack3Sound: {fileID: 8300000, guid: 5a868e08f44e5544b8546de0cfaa3127, type: 3}
   attackGBSound: {fileID: 0}
-  jumpAttackSound: {fileID: 0}
-  hurtSound: {fileID: 0}
-  deathSound: {fileID: 0}
-  spellcastSound: {fileID: 0}
+  jumpAttackSound: {fileID: 8300000, guid: c377b584c6e89f34c9ceecf8c2fa6e2a, type: 3}
+  hurtSound: {fileID: 8300000, guid: 682908245e1dd2e489948909e0332097, type: 3}
+  deathSound: {fileID: 8300000, guid: 857b4ae0745ee03438d151b4f0cef595, type: 3}
+  spellcastSound: {fileID: 8300000, guid: 262369874ae37ff449590b0b2e85312a, type: 3}
   ultSound: {fileID: 0}
-  climbSound: {fileID: 0}
+  climbSound: {fileID: 8300000, guid: 408f0fa4ed8229747a960398c8eb9ab6, type: 3}
   walkSpeed: 5
   runSpeed: 10
   jumpForce: 17
@@ -2056,6 +2057,103 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomTransitionManager
   screenFader: {fileID: 678954738}
   cameraManager: {fileID: 530591942}
+--- !u!82 &1788612062
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788612055}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1843377607
 GameObject:
   m_ObjectHideFlags: 0
