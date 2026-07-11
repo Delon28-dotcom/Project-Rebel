@@ -29,5 +29,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/level 1/level-1-6.unity
     guid: 970569a65d298634aa74aac93bfff24a
+  - enabled: 1
+    path: Assets/Scenes/level  3/level-3-1.unity
+    guid: c68d11b0bb4333749a349beae9ec218b
+  - enabled: 1
+    path: Assets/Scenes/level  3/level-3-2.unity
+    guid: 54d1b83a20d477142bd3c52adc3d8723
+  - enabled: 1
+    path: Assets/Scenes/level  3/level-3-3.unity
+    guid: 27a4c665fb93b7340a637c6cdba0d167
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
