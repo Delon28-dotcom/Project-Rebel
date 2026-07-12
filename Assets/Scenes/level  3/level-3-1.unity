@@ -1069,7 +1069,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -8, y: 30, z: 0}
+  - first: {x: -8, y: 29, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 1
@@ -1079,7 +1079,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -7, y: 30, z: 0}
+  - first: {x: -7, y: 29, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 1
@@ -1089,7 +1089,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -6, y: 30, z: 0}
+  - first: {x: -6, y: 29, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 1
@@ -1099,7 +1099,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -5, y: 30, z: 0}
+  - first: {x: -5, y: 29, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 1
@@ -1109,7 +1109,7 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
-  - first: {x: -4, y: 30, z: 0}
+  - first: {x: -4, y: 29, z: 0}
     second:
       serializedVersion: 2
       m_TileIndex: 1
@@ -1175,11 +1175,15 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: aa36b374d3666af4e96b16395addfe49, type: 2}
   - m_RefCount: 15
     m_Data: {fileID: 11400000, guid: 66507278120496f4f994796be94bfcdf, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
   - m_RefCount: 5
     m_Data: {fileID: 3052182395561689994, guid: 8ce2d8b399fb3db47a555f491e67eefb, type: 3}
   - m_RefCount: 15
     m_Data: {fileID: -7383382961532566217, guid: 8ce2d8b399fb3db47a555f491e67eefb, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 20
     m_Data:

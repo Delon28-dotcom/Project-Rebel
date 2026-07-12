@@ -17,15 +17,16 @@ public class PlayerGBAttackState : PlayerState
 
         player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
         
-        // Mainkan Heavy Attack / Guard Break 1 secara langsung
+        // Mainkan Heavy Attack / Guard Break 1 secara langsung dengan pengaturan kecepatan
+        player.anim.speed = player.attackGB1AnimSpeed;
         player.anim.Play("Attack GB 1");
-        player.PlaySound(player.attackGBSound);
+        player.PlaySound(player.attackGB1Sound);
 
         // Reset flag damage swing & picu damage programmatik (fallback jika animation event absen)
         if (player.combat != null)
         {
             player.combat.hasDealtDamageThisSwing = false;
-            player.combat.AttackGB();
+            player.combat.AttackGB(1);
         }
         
         safeTimer = 0.8f; // Failsafe timer
@@ -36,6 +37,9 @@ public class PlayerGBAttackState : PlayerState
         base.Exit();
         comboStep = 1;
         comboRequested = false;
+        
+        // Kembalikan kecepatan animasi ke normal
+        player.anim.speed = 1f;
     }
 
     public override void LogicUpdate()
@@ -70,15 +74,17 @@ public class PlayerGBAttackState : PlayerState
 
             if (comboStep == 2)
             {
+                player.anim.speed = player.attackGB2AnimSpeed;
                 player.anim.Play("Attack GB 2");
-                player.PlaySound(player.attackGBSound);
-                if (player.combat != null) player.combat.AttackGB();
+                player.PlaySound(player.attackGB2Sound);
+                if (player.combat != null) player.combat.AttackGB(2);
             }
             else if (comboStep == 3)
             {
+                player.anim.speed = player.attackGB3AnimSpeed;
                 player.anim.Play("Attack GB 3");
-                player.PlaySound(player.attackGBSound);
-                if (player.combat != null) player.combat.AttackGB();
+                player.PlaySound(player.attackGB3Sound);
+                if (player.combat != null) player.combat.AttackGB(3);
             }
             return;
         }

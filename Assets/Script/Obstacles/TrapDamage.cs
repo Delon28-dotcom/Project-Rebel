@@ -44,6 +44,10 @@ public class TrapDamage : MonoBehaviour
             // 1. Eksekusi pengurangan darah terlebih dahulu
             if (playerHealth != null)
             {
+                if (player != null)
+                {
+                    player.isKnockbackDisabled = true;
+                }
                 int nilaiKerusakan = gunakanAngkaPositif ? damageAmount : -damageAmount;
                 playerHealth.ChangeHealth(nilaiKerusakan, transform.position);
                 cooldownTimer = damageCooldown;

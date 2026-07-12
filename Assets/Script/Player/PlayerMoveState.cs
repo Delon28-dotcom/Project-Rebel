@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerMoveState : PlayerState
 {
     private bool wasRunning;
+    private float footstepTimer;
 
     public PlayerMoveState(Player player) : base(player) { }
 
@@ -16,6 +17,19 @@ public class PlayerMoveState : PlayerState
         player.RollPressed = false;
         player.AttackPressed = false;
         player.SpellcastPressed = false;
+
+        // Reset timer agar bunyi langkah pertama langsung dimainkan
+        footstepTimer = 0f;
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        // Hentikan SFX langkah kaki ketika keluar dari state bergerak
+        if (player.audioSource != null)
+        {
+            player.audioSource.Stop();
+        }
     }
 
     public override void LogicUpdate()
@@ -64,12 +78,14 @@ public class PlayerMoveState : PlayerState
             return;
         }
 
+        /* NONAKTIFKAN SEMENTARA: JONGKOK (CROUCH)
         // 5. Jongkok (Crouch)
         if ((player.MoveInput.y < -0.5f || player.CrouchPressed) && player.isGrounded)
         {
             player.ChangeState(player.CrouchState);
             return;
         }
+        */
 
         // 6. Roll / Menghindar
         if (player.RollPressed && player.isGrounded)
@@ -90,6 +106,22 @@ public class PlayerMoveState : PlayerState
         {
             player.ChangeState(player.IdleState);
             return;
+        }
+
+        // Pemicu SFX langkah kaki berdasarkan interval waktu
+        footstepTimer -= Time.deltaTime;
+        if (footstepTimer <= 0f)
+        {
+            if (player.RunPressed)
+            {
+                player.PlaySound(player.runSound);
+                footstepTimer = player.runStepInterval;
+            }
+            else
+            {
+                player.PlaySound(player.walkSound);
+                footstepTimer = player.walkStepInterval;
+            }
         }
     }
 

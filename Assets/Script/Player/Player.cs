@@ -17,19 +17,33 @@ public class Player : MonoBehaviour
 
     [Header("Audio Settings")]
     public AudioSource audioSource;
+    public AudioClip walkSound;
+    public AudioClip runSound;
+    public float walkStepInterval = 0.35f;
+    public float runStepInterval = 0.28f;
     public AudioClip jumpSound;
     public AudioClip wallJumpSound;
     public AudioClip rollSound;
     public AudioClip attack1Sound;
     public AudioClip attack2Sound;
     public AudioClip attack3Sound;
-    public AudioClip attackGBSound;
+    public AudioClip attackGB1Sound;
+    public AudioClip attackGB2Sound;
+    public AudioClip attackGB3Sound;
     public AudioClip jumpAttackSound;
     public AudioClip hurtSound;
     public AudioClip deathSound;
     public AudioClip spellcastSound;
     public AudioClip ultSound;
     public AudioClip climbSound;
+
+    [Header("Attack Animation Speed Settings")]
+    public float attack1AnimSpeed = 1f;
+    public float attack2AnimSpeed = 1f;
+    public float attack3AnimSpeed = 1f;
+    public float attackGB1AnimSpeed = 1f;
+    public float attackGB2AnimSpeed = 1f;
+    public float attackGB3AnimSpeed = 1f;
 
     [Header("Movement Variables")]
     public float walkSpeed = 5f;
@@ -92,6 +106,7 @@ public class Player : MonoBehaviour
     public float airDashSpeed = 15f;
     public float airDashDuration = 0.2f;
     public bool hasAirDashed { get; set; }
+    public bool isKnockbackDisabled { get; set; }
 
     public Vector2 LedgeHangPos { get; set; }
     public Vector2 LedgeClimbPos { get; set; }

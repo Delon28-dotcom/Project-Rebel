@@ -10,7 +10,15 @@ public class PlayerDeathState : PlayerState
     public void SetParameters(int knockbackDirection)
     {
         // Menghitung kekuatan dan arah pentalan terakhir
-        knockbackVelocity = knockbackDirection * damage.knockbackForce;
+        if (player.isKnockbackDisabled)
+        {
+            knockbackVelocity = 0f;
+            player.isKnockbackDisabled = false; // Reset pengaman
+        }
+        else
+        {
+            knockbackVelocity = knockbackDirection * damage.knockbackForce;
+        }
     }
 
     public override void Enter()

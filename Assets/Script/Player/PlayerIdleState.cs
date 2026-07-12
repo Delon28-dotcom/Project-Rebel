@@ -56,12 +56,14 @@ public class PlayerIdleState : PlayerState
             return;
         }
 
+        /* NONAKTIFKAN SEMENTARA: JONGKOK (CROUCH)
         // 5. Jongkok (Crouch)
         if ((player.MoveInput.y < -0.5f || player.CrouchPressed) && player.isGrounded)
         {
             player.ChangeState(player.CrouchState);
             return;
         }
+        */
 
         // 6. Roll / Menghindar
         if (player.RollPressed && player.isGrounded)

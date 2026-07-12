@@ -9,7 +9,15 @@ public class PlayerDamagedState : PlayerState
 
     public void SetParameters(int knockbackDirection)
     {
-        knockbackVelocity = knockbackDirection * damage.knockbackForce;
+        if (player.isKnockbackDisabled)
+        {
+            knockbackVelocity = 0f;
+            player.isKnockbackDisabled = false; // Reset pengaman
+        }
+        else
+        {
+            knockbackVelocity = knockbackDirection * damage.knockbackForce;
+        }
     }
 
     public override void Enter()

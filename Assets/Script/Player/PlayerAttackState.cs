@@ -17,7 +17,8 @@ public class PlayerAttackState : PlayerState
 
         player.rb.linearVelocity = new Vector2(0, player.rb.linearVelocity.y);
         
-        // Pemicu Attack 1 secara langsung
+        // Pemicu Attack 1 secara langsung dengan pengaturan kecepatan
+        player.anim.speed = player.attack1AnimSpeed;
         player.anim.Play("Attack 1");
         player.PlaySound(player.attack1Sound);
         
@@ -36,6 +37,9 @@ public class PlayerAttackState : PlayerState
         base.Exit();
         comboStep = 1;
         comboRequested = false;
+        
+        // Kembalikan kecepatan animasi ke normal
+        player.anim.speed = 1f;
     }
 
     public override void LogicUpdate()
@@ -71,15 +75,17 @@ public class PlayerAttackState : PlayerState
                 player.combat.hasDealtDamageThisSwing = false;
             }
 
-            // Mainkan animasi dan suara sesuai urutan combo secara langsung
+            // Mainkan animasi dan suara sesuai urutan combo secara langsung dengan pengaturan kecepatan
             if (comboStep == 2)
             {
+                player.anim.speed = player.attack2AnimSpeed;
                 player.anim.Play("Attack 2");
                 player.PlaySound(player.attack2Sound);
                 if (player.combat != null) player.combat.Attack();
             }
             else if (comboStep == 3)
             {
+                player.anim.speed = player.attack3AnimSpeed;
                 player.anim.Play("Attack 3");
                 player.PlaySound(player.attack3Sound);
                 if (player.combat != null) player.combat.Attack();

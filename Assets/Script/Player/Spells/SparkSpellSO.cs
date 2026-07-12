@@ -11,6 +11,14 @@ public class SparkSpellSO : SpellSO
 
     public override void Cast(Player player)
     {
+        // 1. Hitung damage sihir dinamis berdasarkan stat Power (Spell Damage) pemain (Episode 04)
+        int finalDamage = damage;
+        ProgressionManager prog = ServiceLocator.Get<ProgressionManager>(false);
+        if (prog != null)
+        {
+            finalDamage = Stats.SpellDamage(prog.baseAttributes);
+        }
+
         // Mendapatkan semua musuh dalam jangkauan
         Collider2D[] enemiesHit = Physics2D.OverlapCircleAll(player.transform.position, radius, enemyLayer);
 
@@ -22,7 +30,7 @@ public class SparkSpellSO : SpellSO
             {
                 // KOREKSI MUTLAK: Tambahkan posisi pemain sebagai titik pusat serangan!
                 // Ini akan dibaca oleh musuh untuk menentukan arah pentalan (knockback) mereka.
-                enemyHealth.ChangeHealth(-damage, player.transform.position);
+                enemyHealth.ChangeHealth(-finalDamage, player.transform.position);
 
                 if (sparkEffectPrefab != null)
                 {

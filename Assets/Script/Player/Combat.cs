@@ -10,7 +10,9 @@ public class Combat : MonoBehaviour
 
     [Header("Gunblade Attack Settings")]
     public int gbDamage = 4;
-    public float gbAttackRadius = 1.2f;
+    public float gb1AttackRadius = 1.2f;
+    public float gb2AttackRadius = 1.4f;
+    public float gb3AttackRadius = 1.6f;
 
     [Header("Ultimate Attack Settings")]
     public int ultDamage = 10;
@@ -43,10 +45,15 @@ public class Combat : MonoBehaviour
     }
 
     // 2. Pukulan Gunblade (dipanggil oleh Animation Event atau FSM Fallback)
-    public void AttackGB()
+    public void AttackGB(int step = 1)
     {
         if (hasDealtDamageThisSwing) return;
-        DealDamage(gbDamage, gbAttackRadius);
+        
+        float radius = gb1AttackRadius;
+        if (step == 2) radius = gb2AttackRadius;
+        else if (step == 3) radius = gb3AttackRadius;
+
+        DealDamage(gbDamage, radius);
     }
 
     // 3. Jurus Ultimate (dipanggil oleh Animation Event atau FSM Fallback)
@@ -62,6 +69,23 @@ public class Combat : MonoBehaviour
         hasDealtDamageThisSwing = true; // Kunci agar tebasan ini tidak memicu damage ganda
 
         if (attackPoint == null) return;
+
+        // 1. Kalkulasi peluang Critical Hit berdasarkan Agility pemain (Episode 04)
+        float critChance = 0f;
+        ProgressionManager prog = ServiceLocator.Get<ProgressionManager>(false);
+        if (prog != null)
+        {
+            critChance = Stats.CritChance(prog.baseAttributes);
+        }
+
+        bool isCrit = Random.Range(0f, 100f) < critChance;
+        int finalDamage = damageAmount;
+
+        if (isCrit)
+        {
+            finalDamage = Mathf.RoundToInt(damageAmount * 1.5f); // Damage kritis adalah 1.5x lipat
+            Debug.Log("CRITICAL HIT! Deals " + finalDamage + " damage to enemies.");
+        }
 
         // Menggunakan OverlapCircleAll untuk area serang melingkar (AoE) agar bisa mengenai beberapa musuh sekaligus
         Collider2D[] enemies = Physics2D.OverlapCircleAll(attackPoint.position, radius, enemyLayer);
@@ -79,7 +103,7 @@ public class Combat : MonoBehaviour
             if (enemyHealth != null)
             {
                 // Mengirimkan koordinat Player ke musuh untuk kalkulasi knockback
-                enemyHealth.ChangeHealth(-damageAmount, transform.position);
+                enemyHealth.ChangeHealth(-finalDamage, transform.position);
             }
         }
     }
