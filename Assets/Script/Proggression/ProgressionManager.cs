@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI; // Menggunakan UI bawaan Unity (Legacy Text)
 
-public class ProgressionManager : MonoBehaviour
+public class ProgressionManager : MenuPanel
 {
     [Header("UI References")]
     public Text pointsText; // Diubah dari TextMeshProUGUI menjadi Text

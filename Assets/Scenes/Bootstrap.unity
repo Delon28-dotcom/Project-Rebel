@@ -287,6 +287,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
   pauseGameWhenOpen: 1
   fadeDuration: 0.2
+  canvasGroup: {fileID: 0}
 --- !u!225 &31156253
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -896,6 +897,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6504b461eefbfb4f8e695ee2b5dc4db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProgressionManager
+  pauseGameWhenOpen: 1
+  fadeDuration: 0.2
+  canvasGroup: {fileID: 244266497}
   pointsText: {fileID: 339684537}
   attributeSlots:
   - {fileID: 273707795}
@@ -928,9 +932,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 485c3155ecfdd1749b4318a6f62cf68d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  menuPanels:
-  - {fileID: 499424038}
-  - {fileID: 31156252}
+  menuToggleAction: {fileID: 0}
+  defaultPanel: {fileID: 244266502}
+  fadeDuration: 0.25
   toggleKey: 99
   closeAllKey: 27
 --- !u!1 &255970657
@@ -2459,10 +2463,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 485c3155ecfdd1749b4318a6f62cf68d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  menuPanels:
-  - {fileID: 499424038}
-  - {fileID: 31156252}
-  toggleKey: 99
+  menuToggleAction: {fileID: 0}
+  defaultPanel: {fileID: 244266502}
+  fadeDuration: 0.25
+  toggleKey: 9
   closeAllKey: 27
 --- !u!114 &467924417
 MonoBehaviour:
@@ -2642,6 +2646,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
   pauseGameWhenOpen: 1
   fadeDuration: 0.2
+  canvasGroup: {fileID: 0}
 --- !u!225 &499424039
 CanvasGroup:
   m_ObjectHideFlags: 0

@@ -11,34 +11,40 @@ public class MenuPanel : MonoBehaviour
     [Tooltip("Durasi transisi memudar (fade) menu")]
     public float fadeDuration = 0.2f;
 
-    private CanvasGroup canvasGroup;
+    [Header("Canvas Group Settings")]
+    [Tooltip("Tarik komponen Canvas Group ke sini")]
+    public CanvasGroup canvasGroup;
+
     private Coroutine fadeCoroutine;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        canvasGroup = GetComponent<CanvasGroup>();
+        if (canvasGroup == null)
+        {
+            canvasGroup = GetComponent<CanvasGroup>();
+        }
     }
 
-    public void Open()
+    public void Open(float duration)
     {
         gameObject.SetActive(true);
         if (fadeCoroutine != null)
         {
             StopCoroutine(fadeCoroutine);
         }
-        fadeCoroutine = StartCoroutine(Fade(1f, true));
+        fadeCoroutine = StartCoroutine(Fade(1f, duration, true));
     }
 
-    public void Close()
+    public void Close(float duration)
     {
         if (fadeCoroutine != null)
         {
             StopCoroutine(fadeCoroutine);
         }
-        fadeCoroutine = StartCoroutine(Fade(0f, false));
+        fadeCoroutine = StartCoroutine(Fade(0f, duration, false));
     }
 
-    private IEnumerator Fade(float targetAlpha, bool isOpening)
+    private IEnumerator Fade(float targetAlpha, float duration, bool isOpening)
     {
         // 1. Blokir/izinkan raycast klik mouse sesuai status buka/tutup
         canvasGroup.blocksRaycasts = isOpening;
@@ -48,11 +54,11 @@ public class MenuPanel : MonoBehaviour
         float elapsed = 0f;
 
         // 2. Transisi linear interpolasi (alpha fade)
-        while (elapsed < fadeDuration)
+        while (elapsed < duration)
         {
             // Menggunakan unscaledDeltaTime agar transisi tetap berjalan mulus meskipun game dalam posisi Pause (Time.timeScale = 0)
             elapsed += Time.unscaledDeltaTime;
-            canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / fadeDuration);
+            canvasGroup.alpha = Mathf.Lerp(startAlpha, targetAlpha, elapsed / duration);
             yield return null;
         }
 
