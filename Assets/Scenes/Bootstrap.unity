@@ -1330,10 +1330,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -7415,8 +7415,8 @@ MonoBehaviour:
   attackGB2Sound: {fileID: 8300000, guid: af713a9f6b737cc41b16beea0ea919f4, type: 3}
   attackGB3Sound: {fileID: 8300000, guid: 3bbbee6906af1af418e9742ddb354361, type: 3}
   jumpAttackSound: {fileID: 8300000, guid: c377b584c6e89f34c9ceecf8c2fa6e2a, type: 3}
-  hurtSound: {fileID: 8300000, guid: 682908245e1dd2e489948909e0332097, type: 3}
-  deathSound: {fileID: 8300000, guid: 857b4ae0745ee03438d151b4f0cef595, type: 3}
+  hurtSound: {fileID: 8300000, guid: ee03b2e45336e5a40b7bdba05df73dc5, type: 3}
+  deathSound: {fileID: 8300000, guid: cafd2bd01a7a78b438c3857aabe8b825, type: 3}
   spellcastSound: {fileID: 8300000, guid: 262369874ae37ff449590b0b2e85312a, type: 3}
   ultSound: {fileID: 0}
   climbSound: {fileID: 8300000, guid: 408f0fa4ed8229747a960398c8eb9ab6, type: 3}
