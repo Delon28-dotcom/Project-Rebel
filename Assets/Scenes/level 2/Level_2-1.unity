@@ -171707,7 +171707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f04a483d2864cc04bbcf8c4caa073123, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  targetScene: level-1-2
+  targetScene: level_2-2
   spawnID: DoorA
 --- !u!114 &1043058102
 MonoBehaviour:
@@ -171721,7 +171721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 023c3c386d8a08147bae4486b818ce48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
-  sceneToLoad: level-1-2
+  sceneToLoad: level_2-2
 --- !u!61 &1043058103
 BoxCollider2D:
   m_ObjectHideFlags: 0
