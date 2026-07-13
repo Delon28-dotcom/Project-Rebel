@@ -882,8 +882,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 6
-  maxHealth: 6
-  damagePopupPrefab: {fileID: 0}
+  maxHealth: 100
+  damagePopupPrefab: {fileID: 3939414391707669685, guid: 61f683409f1524d4989c0d884f444f8e, type: 3}
 --- !u!114 &739540904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,7 +952,7 @@ Animator:
   m_GameObject: {fileID: 739540902}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 877c237dd65387b4c82ba0ef0a1296e6, type: 2}
+  m_Controller: {fileID: 9100000, guid: 995c35a1184c7a549a29e5f161fdcf19, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1117,7 +1117,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e13922261f4736d4c947d9aa16d2793a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyKingAI
-  currentState: 0
   walkSpeed: 2
   runSpeed: 4.5
   chaseRange: 12
@@ -1125,7 +1124,7 @@ MonoBehaviour:
   attack1Damage: 15
   attack2Damage: 25
   attack3Damage: 35
-  attackCooldown: 2.5
+  attackCooldown: 2
   targetLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -1133,6 +1132,7 @@ MonoBehaviour:
   maxPoise: 100
   staggerDuration: 0.8
   phase2HealthPercent: 0.5
+  currentStateNameDebug: 
 --- !u!1 &746651798
 GameObject:
   m_ObjectHideFlags: 0

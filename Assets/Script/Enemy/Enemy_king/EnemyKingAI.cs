@@ -186,13 +186,13 @@ public class EnemyKingAI : MonoBehaviour
 
         int targetDirection = offset > 0 ? 1 : -1;
         
-        // Aset sprite The King menghadap kiri secara bawaan (scale.x positif = kiri / -1, scale.x negatif = kanan / 1)
-        int currentFacing = transform.localScale.x > 0 ? -1 : 1;
+        // Aset sprite The King menghadap KANAN secara bawaan (scale.x positif = kanan / 1, scale.x negatif = kiri / -1)
+        int currentFacing = transform.localScale.x > 0 ? 1 : -1;
 
         if (targetDirection != currentFacing)
         {
             Vector3 scale = transform.localScale;
-            scale.x = Mathf.Abs(scale.x) * (targetDirection == -1 ? 1 : -1);
+            scale.x = Mathf.Abs(scale.x) * targetDirection;
             transform.localScale = scale;
         }
     }
@@ -292,9 +292,16 @@ public class KingChaseState : KingState
 
         boss.FaceTarget(boss.PlayerTransform);
 
-        // Jika masuk jarak serang horizontal & sejajar secara vertikal
-        if (xDistance <= boss.attackRange && yDistance <= 2.5f)
+        // Cetak log diagnostik saat player mendekati boss
+        if (xDistance < boss.attackRange * 1.5f)
         {
+            Debug.Log($"[King FSM] Player mendekat! Jarak X: {xDistance:F2} (Target <= {boss.attackRange:F2}), Jarak Y: {yDistance:F2} (Target <= 3.5)");
+        }
+
+        // Jika masuk jarak serang horizontal & sejajar secara vertikal (Toleransi Y ditingkatkan ke 3.5f)
+        if (xDistance <= boss.attackRange && yDistance <= 3.5f)
+        {
+            Debug.Log($"[King FSM] Syarat terpenuhi! Mengubah state ke KingAttackState.");
             boss.ChangeState(new KingAttackState(boss));
         }
     }
