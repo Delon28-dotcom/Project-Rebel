@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Bootstrap.unity
     guid: 1d341d57fa858b642869bb865a4618dc
   - enabled: 1
+    path: Assets/Scenes/Scavanger.unity
+    guid: 8b1bad7082800254f8eed7255ddd4c14
+  - enabled: 1
     path: Assets/Scenes/level 1/level-1-1.unity
     guid: 630aefbe97a429146a421c9e4437477b
   - enabled: 1

@@ -44,7 +44,7 @@ public class WizardProjectile : MonoBehaviour
             Destroy(gameObject);
         }
         // Hubungkan ke Ground layer (menabrak dinding/lantai)
-        else if (collision.gameObject.layer == LayerMask.NameToLayer("Ground") || collision.CompareTag("Ground"))
+        else if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
             Destroy(gameObject);
         }

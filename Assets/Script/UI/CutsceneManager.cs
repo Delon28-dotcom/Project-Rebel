@@ -21,6 +21,12 @@ public class CutsceneManager : MonoBehaviour
     public TextMeshPro floatingText; 
 
     [Header("Settings")]
+    [Tooltip("Apakah dialog akan langsung berjalan saat scene dimulai?")]
+    public bool playOnStart = true;
+    [Tooltip("Apakah dialog berlanjut otomatis tanpa perlu ditekan Spasi/E?")]
+    public bool autoProceed = false;
+    [Tooltip("Lama waktu jeda sebelum pindah kalimat (jika Auto Proceed aktif)")]
+    public float autoProceedDelay = 2.0f;
     [Tooltip("Kecepatan munculnya huruf")]
     public float typeSpeed = 0.05f;
     [Tooltip("Seberapa tinggi teks melayang di atas karakter")]
@@ -30,13 +36,16 @@ public class CutsceneManager : MonoBehaviour
     public List<DialogueLine> dialogues;
 
     [Header("Scene Transition")]
-    [Tooltip("Nama scene yang akan dituju setelah dialog selesai")]
+    [Tooltip("Nama scene yang akan dituju setelah dialog selesai. (Kosongkan jika tidak ingin pindah scene)")]
     public string nextSceneName = "level-1-1";
 
     private int currentLineIndex = 0;
     private bool isTyping = false;
     private bool isCutsceneActive = false;
     private Coroutine typingCoroutine;
+    
+    // Properti publik agar script lain bisa mengecek status cutscene
+    public bool IsCutsceneActive { get { return isCutsceneActive; } }
 
     private void Start()
     {
@@ -45,8 +54,11 @@ public class CutsceneManager : MonoBehaviour
             floatingText.text = "";
         }
         
-        // Memulai cutscene secara otomatis saat scene terbuka
-        StartCutscene();
+        // Memulai cutscene secara otomatis jika playOnStart dicentang
+        if (playOnStart)
+        {
+            StartCutscene();
+        }
     }
 
     public void StartCutscene()
@@ -62,28 +74,31 @@ public class CutsceneManager : MonoBehaviour
     {
         if (!isCutsceneActive) return;
 
-        // Mendeteksi tombol Spasi menggunakan sistem Input baru
-        if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame)
+        // Cek tombol Spasi
+        bool pressSpace = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.spaceKey.wasPressedThisFrame;
+        // Cek tombol E (sebagai opsi tambahan agar seragam dengan tombol interact NPC)
+        bool pressE = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame;
+
+        if (pressSpace || pressE)
         {
             if (isTyping)
             {
-                // Jika sedang proses ngetik dan pemain pencet Spasi -> langsung tampilkan semua teksnya
+                // Jika sedang proses ngetik -> langsung tampilkan semua teksnya
                 if (typingCoroutine != null) StopCoroutine(typingCoroutine);
                 floatingText.text = dialogues[currentLineIndex].text;
                 isTyping = false;
+                
+                // Jika auto-proceed aktif, langsung mulai hitung mundur
+                if (autoProceed)
+                {
+                    typingCoroutine = StartCoroutine(AutoProceedWait());
+                }
             }
             else
             {
-                // Jika teks sudah tampil semua dan pemain pencet Spasi -> lanjut ke kalimat berikutnya
-                currentLineIndex++;
-                if (currentLineIndex < dialogues.Count)
-                {
-                    PlayNextLine();
-                }
-                else
-                {
-                    EndCutscene();
-                }
+                // Jika teks sudah tampil semua dan pemain pencet Spasi -> langsung lanjut ke kalimat berikutnya
+                if (typingCoroutine != null) StopCoroutine(typingCoroutine);
+                AdvanceLine();
             }
         }
 
@@ -95,6 +110,19 @@ public class CutsceneManager : MonoBehaviour
             {
                 floatingText.transform.position = currentSpeaker.position + Vector3.up * yOffset;
             }
+        }
+    }
+
+    private void AdvanceLine()
+    {
+        currentLineIndex++;
+        if (currentLineIndex < dialogues.Count)
+        {
+            PlayNextLine();
+        }
+        else
+        {
+            EndCutscene();
         }
     }
 
@@ -111,6 +139,15 @@ public class CutsceneManager : MonoBehaviour
         typingCoroutine = StartCoroutine(TypeText(line.text));
     }
 
+    private IEnumerator AutoProceedWait()
+    {
+        yield return new WaitForSeconds(autoProceedDelay);
+        if (isCutsceneActive)
+        {
+            AdvanceLine();
+        }
+    }
+
     private IEnumerator TypeText(string textToType)
     {
         isTyping = true;
@@ -124,6 +161,11 @@ public class CutsceneManager : MonoBehaviour
         }
 
         isTyping = false;
+
+        if (autoProceed)
+        {
+            typingCoroutine = StartCoroutine(AutoProceedWait());
+        }
     }
 
     private void EndCutscene()
