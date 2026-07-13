@@ -40,6 +40,8 @@ public class EnemyKingAI : MonoBehaviour
     public int attack3Damage = 35;
     public float attackCooldown = 2f;
     public LayerMask targetLayer;
+
+    [Header("References")]
     public Transform attackPoint;
 
     [Header("Poise Settings")]
@@ -262,7 +264,6 @@ public class EnemyKingAI : MonoBehaviour
         }
     }
 }
-
 // ==================== FSM STATES IMPLEMENTATIONS ====================
 
 // 1. STATE IDLE (KING HUMAN)
