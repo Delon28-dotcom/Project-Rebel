@@ -545,6 +545,17 @@
                 },
                 {
                     "name": "",
+                    "id": "0794140f-7ed8-406b-a4df-270700d83b8d",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Spellcast",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "52430a07-346a-4a19-a9c0-84d6b54bbd54",
                     "path": "<Mouse>/rightButton",
                     "interactions": "",

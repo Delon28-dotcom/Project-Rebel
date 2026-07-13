@@ -44,6 +44,23 @@ public class PlayerAttackState : PlayerState
 
     public override void LogicUpdate()
     {
+        // Mekanik Animation Cancel: Dash/Roll membatalkan serangan
+        if (player.RollPressed)
+        {
+            if (player.isGrounded)
+            {
+                player.RollPressed = false; // Konsumsi input
+                player.ChangeState(player.RollState);
+                return;
+            }
+            else if (!player.hasAirDashed)
+            {
+                player.RollPressed = false; // Konsumsi input
+                player.ChangeState(player.AirDashState);
+                return;
+            }
+        }
+
         // Jika pemain klik serang LAGI saat animasi masih berjalan, catat permintaannya!
         if (player.AttackPressed)
         {
