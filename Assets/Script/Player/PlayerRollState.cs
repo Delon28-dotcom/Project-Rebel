@@ -17,6 +17,16 @@ public class PlayerRollState : PlayerState
         player.SetColliderSlide();
         player.anim.Play("Dash");
         player.PlaySound(player.rollSound);
+        
+        // Aktifkan kekebalan saat roll dimulai
+        player.health.isInvulnerable = true;
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        // Matikan kekebalan setelah roll selesai
+        player.health.isInvulnerable = false;
     }
 
     public override void LogicUpdate()

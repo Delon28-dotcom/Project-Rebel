@@ -5249,8 +5249,9 @@ GameObject:
   - component: {fileID: 1298242387}
   - component: {fileID: 1298242386}
   - component: {fileID: 1298242385}
+  - component: {fileID: 1298242395}
   m_Layer: 7
-  m_Name: Bringer
+  m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5270,6 +5271,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 20
   maxHealth: 20
+  damagePopupPrefab: {fileID: 0}
+  isInvulnerable: 0
 --- !u!114 &1298242386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5327,6 +5330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   <Config>k__BackingField: {fileID: 11400000, guid: fb5fb6e9c0a489f40aa0669fbb975b37, type: 2}
+  enemyID: 
 --- !u!95 &1298242390
 Animator:
   serializedVersion: 7
@@ -5490,6 +5494,21 @@ Transform:
   - {fileID: 1563769036}
   m_Father: {fileID: 1093460055}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1298242395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298242384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc6e168401866f84fb056138a54fd2b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransitionOnDeath
+  targetScene: Level_2-1
+  spawnID: DoorJ
+  delayBeforeTransition: 2.5
 --- !u!1 &1434404043
 GameObject:
   m_ObjectHideFlags: 0

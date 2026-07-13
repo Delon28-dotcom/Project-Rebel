@@ -87,6 +87,27 @@ public class KingAnimatorSetup : Editor
             Debug.Log("[KingAnimatorSetup] GameObject 'TheKing' tidak aktif atau tidak ditemukan di scene saat ini.");
         }
 
+        // 5. Matikan Loop Time untuk Attack Aarakocra secara otomatis
+        string[] aarakocraAttacks = {
+            "Assets/Sprites/MMDevelopers/Wooden Arakocra/Art/Animations/Wooden Aarakocra Attack 1Animation.anim",
+            "Assets/Sprites/MMDevelopers/Wooden Arakocra/Art/Animations/Wooden Aarakocra Attack 2 Animation.anim"
+        };
+        foreach (string aPath in aarakocraAttacks)
+        {
+            AnimationClip aClip = AssetDatabase.LoadAssetAtPath<AnimationClip>(aPath);
+            if (aClip != null)
+            {
+                SerializedObject serializedClip = new SerializedObject(aClip);
+                SerializedProperty loopTimeProp = serializedClip.FindProperty("m_AnimationClipSettings.m_LoopTime");
+                if (loopTimeProp != null)
+                {
+                    loopTimeProp.boolValue = false;
+                    serializedClip.ApplyModifiedProperties();
+                    EditorUtility.SetDirty(aClip);
+                }
+            }
+        }
+
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
