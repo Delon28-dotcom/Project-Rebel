@@ -884,7 +884,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 6
   maxHealth: 20
-  damagePopupPrefab: {fileID: 3939414391707669685, guid: 61f683409f1524d4989c0d884f444f8e, type: 3}
+  damagePopupPrefab: {fileID: 0}
   isInvulnerable: 0
 --- !u!114 &739540904
 MonoBehaviour:

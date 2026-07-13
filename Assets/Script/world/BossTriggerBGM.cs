@@ -100,5 +100,11 @@ public class BossTriggerBGM : MonoBehaviour
             BGMManager.Instance.RestoreLevelBGM();
             Debug.Log($"[BossTriggerBGM] Boss {gameObject.name} kalah! Mengembalikan BGM Level biasa.");
         }
+
+        // Picu layar Boss Defeated secara otomatis jika UI aktif di scene
+        if (BossDefeatedUI.Instance != null)
+        {
+            BossDefeatedUI.Instance.ShowBossDefeatedScreen();
+        }
     }
 }

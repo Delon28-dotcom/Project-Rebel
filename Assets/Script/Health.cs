@@ -32,6 +32,10 @@ public class Health : MonoBehaviour
     public void ChangeHealth(int amount, Vector2 sourcePosition)
     {
         if (amount == 0) return;
+        
+        // JIKA SUDAH MATI, abaikan damage tambahan agar tidak memicu OnDeath berulang-ulang
+        if (health <= 0 && amount < 0) return;
+
         if (amount < 0 && isInvulnerable) return; // Mengabaikan damage jika sedang kebal (invulnerable)
 
         health += amount;

@@ -35,6 +35,9 @@ public class Damage : MonoBehaviour
 
     void HandleDeath(Vector2 sourcePosition)
     {
+        // JIKA SUDAH DI STATE MATI, jangan ulangi lagi
+        if (player.CurrentState == player.deathState) return;
+
         int knockbackDir = 0;
         // Tentukan arah pentalan (jika posisi player > posisi sumber, terpental ke kanan)
         knockbackDir = transform.position.x > sourcePosition.x ? 1 : -1;
