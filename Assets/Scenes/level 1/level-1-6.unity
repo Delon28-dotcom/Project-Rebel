@@ -5507,7 +5507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6e168401866f84fb056138a54fd2b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionOnDeath
-  targetScene: Level_2-1
+  targetScene: 2Scavanger 2
   spawnID: DoorJ
   delayBeforeTransition: 2.5
 --- !u!114 &1298242396
