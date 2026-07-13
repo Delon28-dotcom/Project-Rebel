@@ -4,6 +4,7 @@ using Unity.Cinemachine;
 public class CameraManager : MonoBehaviour
 {
     [SerializeField] private CinemachineCamera vcam;
+    public CinemachineCamera VCam => vcam; // Akses publik untuk efek Zoom
     public Transform camTransform;
 
     private CinemachineConfiner2D confiner;
