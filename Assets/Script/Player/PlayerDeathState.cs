@@ -21,6 +21,8 @@ public class PlayerDeathState : PlayerState
         }
     }
 
+    private bool isGameOverStarted = false;
+
     public override void Enter()
     {
         base.Enter();
@@ -29,9 +31,36 @@ public class PlayerDeathState : PlayerState
         player.anim.Play("Death");
         player.PlaySound(player.deathSound);
 
+        // Mulai zoom kamera sinematik
+        if (GameOverManager.Instance != null)
+        {
+            GameOverManager.Instance.StartCameraZoom();
+        }
+
         // 2. Terapkan fisika pentalan
         knockbackDuration = damage.knockbackDuration;
         rb.linearVelocity = new Vector2(knockbackVelocity, rb.linearVelocity.y);
+    }
+
+    public override void LogicUpdate()
+    {
+        base.LogicUpdate();
+
+        // Cek jika animasi death sudah mencapai frame terakhir (sekitar >95%)
+        if (!isGameOverStarted && player.anim.GetCurrentAnimatorStateInfo(0).IsName("Death") && 
+            player.anim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 0.95f)
+        {
+            // Hentikan kecepatan animasi agar tidak looping
+            player.anim.speed = 0f;
+            
+            isGameOverStarted = true;
+            
+            // Panggil GameOverManager untuk layar merah dan teks
+            if (GameOverManager.Instance != null)
+            {
+                GameOverManager.Instance.StartRedScreenSequence(player);
+            }
+        }
     }
 
     public override void PhysicsUpdate()
@@ -43,16 +72,9 @@ public class PlayerDeathState : PlayerState
         {
             knockbackDuration -= Time.fixedDeltaTime;
             
-            // Tepat saat waktu habis, rem karakter secara horizontal
             if (knockbackDuration <= 0)
             {
-                // Rem kecepatan sumbu X agar mayat tidak terus meluncur menembus tembok,
-                // tapi biarkan sumbu Y agar gravitasi tetap menarik mayat ke lantai.
                 rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                
-                // PERHATIAN: 
-                // State sengaja dibiarkan "menggantung" di sini. 
-                // Tidak ada player.ChangeState(), sehingga karakter terkunci dalam status mati.
             }
         }
     }
@@ -60,5 +82,8 @@ public class PlayerDeathState : PlayerState
     public override void Exit()
     {
         base.Exit();
+        // Kembalikan speed normal jika resurrect / pindah state
+        player.anim.speed = 1f;
+        isGameOverStarted = false;
     }
 }
