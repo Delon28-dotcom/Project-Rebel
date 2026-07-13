@@ -9,25 +9,33 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public EnemyConfig Config { get; private set; }
     
     public Enemy_Combat Combat { get; private set; }
-    
-    // KOREKSI 2: Menyamakan ejaan menjadi EnemySenses (tanpa underscore)
     public EnemySenses Senses { get; private set; }
-
     public EnemyStateMachine StateMachine { get; private set; }
+    
+    // KOREKSI TAMBAHAN: Menyimpan referensi Health agar tidak memberatkan memori saat Update
+    public Health EnemyHealth { get; private set; }
 
     public int FacingDirection { get; private set; } = -1; // Default Kiri (Bringer)
 
     [Header("Persistence")]
     public string enemyID;
 
+    private float highestFallY;
+    private bool wasInAir;
+
     private void Awake()
     {
         RB = GetComponent<Rigidbody2D>();
         Senses = GetComponent<EnemySenses>();
-        Anim = GetComponentInChildren<Animator>(); // Mengambil animator dari anak objek (Sprites)
-        
-        // KOREKSI 3: Mengambil komponen Combat yang menempel pada objek ini
+        Anim = GetComponentInChildren<Animator>(); 
         Combat = GetComponent<Enemy_Combat>();
+        
+        // Mengambil referensi Health satu kali saja saat game mulai
+        EnemyHealth = GetComponentInChildren<Health>();
+        if (EnemyHealth == null)
+        {
+            EnemyHealth = GetComponent<Health>();
+        }
         
         StateMachine = new EnemyStateMachine();
     }
@@ -44,11 +52,16 @@ public class Enemy : MonoBehaviour
         StateMachine.Initialize(new EnemyPatrolState(this));
     }
 
-    private float highestFallY;
-    private bool wasInAir;
-
     private void Update()
     {
+        // ==========================================
+        // KOREKSI UTAMA: GEMBOK KEMATIAN MENGHENTIKAN PEMBAJAKAN AI
+        // ==========================================
+        if (EnemyHealth != null && EnemyHealth.health <= 0)
+        {
+            return; // HENTIKAN LOGIKA AI JIKA MATI! Animasi Death tidak akan ditimpa Idle lagi.
+        }
+
         StateMachine.CurrentState?.LogicUpdate();
 
         // LOGIKA JATUH MATI (5 TILE / 5 UNIT FISIKA)
@@ -73,16 +86,11 @@ public class Enemy : MonoBehaviour
                 float fallDistance = highestFallY - transform.position.y;
                 if (fallDistance >= 5.0f)
                 {
-                    Health enemyHealth = GetComponentInChildren<Health>();
-                    if (enemyHealth == null)
-                    {
-                        enemyHealth = GetComponent<Health>();
-                    }
-
-                    if (enemyHealth != null && enemyHealth.health > 0)
+                    // Dioptimasi: Menggunakan EnemyHealth yang sudah dicatat di Awake
+                    if (EnemyHealth != null && EnemyHealth.health > 0)
                     {
                         // Jatuh terlalu tinggi (>= 5 unit/tile), langsung mati
-                        enemyHealth.ChangeHealth(-enemyHealth.health, transform.position);
+                        EnemyHealth.ChangeHealth(-EnemyHealth.health, transform.position);
                     }
                 }
                 wasInAir = false;
@@ -92,6 +100,14 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // GEMBOK KEMATIAN FISIKA
+        if (EnemyHealth != null && EnemyHealth.health <= 0)
+        {
+            // Memastikan musuh tidak terus meluncur di lantai saat mati, tapi gravitasi tetap jalan
+            RB.linearVelocity = new Vector2(0, RB.linearVelocity.y);
+            return; 
+        }
+
         StateMachine.CurrentState?.PhysicsUpdate();
     }
 
@@ -101,7 +117,6 @@ public class Enemy : MonoBehaviour
         Vector3 scale = transform.localScale;
         
         // Logika Absolut: Mengikat visual secara ketat pada FacingDirection
-        // Karena base sprite menghadap kiri, nilai X positif = hadap kiri (-1), X negatif = hadap kanan (1)
         scale.x = Mathf.Abs(scale.x) * (FacingDirection == -1 ? 1 : -1); 
         
         transform.localScale = scale;
