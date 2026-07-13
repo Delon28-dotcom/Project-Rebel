@@ -6471,7 +6471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d6e1c10053aacb4db47c364719de4f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  playSceneName: level-1-1
+  playSceneName: Scavanger
   sierraCharacter: {fileID: 1222375440}
   sierraAnimator: {fileID: 1222375438}
   walkAnimationName: Walk
@@ -6743,8 +6743,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SIERRA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: badf8a166712af249a1edfb39246ddbe, type: 2}
-  m_sharedMaterial: {fileID: 3371636994440978794, guid: badf8a166712af249a1edfb39246ddbe, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
+  m_sharedMaterial: {fileID: -3423985629063814919, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9065,8 +9065,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SIERRA
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: badf8a166712af249a1edfb39246ddbe, type: 2}
-  m_sharedMaterial: {fileID: 3371636994440978794, guid: badf8a166712af249a1edfb39246ddbe, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
+  m_sharedMaterial: {fileID: -3423985629063814919, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

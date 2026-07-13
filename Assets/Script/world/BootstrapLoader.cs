@@ -5,6 +5,7 @@ public static class BootstrapLoader
 {
     private const string BOOTSTRAP_SCENE = "Bootstrap";
     private const string MAIN_MENU = "MainMenu";
+    private const string SCAVANGER_SCENE = "Scavanger"; // Pengecualian baru
     private static bool isBootstrapLoading = false;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -16,7 +17,8 @@ public static class BootstrapLoader
 
     private static void EnsureBootstrapLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == MAIN_MENU) return;
+        // Jangan load Bootstrap jika kita berada di MainMenu ATAU Scavanger
+        if (scene.name == MAIN_MENU || scene.name == SCAVANGER_SCENE) return;
 
         // Cegah race condition saat multiple scenes dimuat additif di Editor sekaligus
         if (!SceneManager.GetSceneByName(BOOTSTRAP_SCENE).isLoaded && !isBootstrapLoading)
