@@ -3621,8 +3621,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BGMManager
   mainMenuBGM: {fileID: 0}
   level1BGM: {fileID: 8300000, guid: ecb245ca9aca253438a01e505b225324, type: 3}
+  level2BGM: {fileID: 0}
   level3BGM: {fileID: 8300000, guid: 72ccfa6f1ae52a649b330831df9422dc, type: 3}
-  bossBGM: {fileID: 8300000, guid: e064e87550fb7d6479adb9524237dbc9, type: 3}
+  level1BossBGM: {fileID: 8300000, guid: 600765466d342944897238624d1f4d44, type: 3}
+  level2BossBGM: {fileID: 8300000, guid: 61e2ecb6d614a3f49bde70ce94d92118, type: 3}
+  level3BossBGM: {fileID: 8300000, guid: e064e87550fb7d6479adb9524237dbc9, type: 3}
   fadeDuration: 1
   bgmVolume: 0.3
 --- !u!4 &608708393

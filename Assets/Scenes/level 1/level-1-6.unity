@@ -5251,7 +5251,7 @@ GameObject:
   - component: {fileID: 1298242385}
   - component: {fileID: 1298242395}
   m_Layer: 7
-  m_Name: Boss
+  m_Name: Bandit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
