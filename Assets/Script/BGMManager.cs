@@ -9,8 +9,13 @@ public class BGMManager : MonoBehaviour
     [Header("BGM Clips")]
     public AudioClip mainMenuBGM;
     public AudioClip level1BGM;
+    public AudioClip level2BGM; // BGM untuk Level 2
     public AudioClip level3BGM;
-    public AudioClip bossBGM;
+    
+    [Header("Boss BGM Clips")]
+    public AudioClip level1BossBGM; // Bandit Boss
+    public AudioClip level2BossBGM; // True Knight Boss
+    public AudioClip level3BossBGM; // The King Boss
 
     [Header("Settings")]
     public float fadeDuration = 1.0f;
@@ -91,7 +96,12 @@ public class BGMManager : MonoBehaviour
         {
             return level1BGM;
         }
-        // Mencakup level-3-1 sampai level-3-3 (termasuk Boss arena di awal masuk)
+        // Mencakup level-2-1 sampai level-2-6
+        else if (lowerName.Contains("level-2-") || lowerName.Contains("level2") || lowerName.Contains("level 2"))
+        {
+            return level2BGM;
+        }
+        // Mencakup level-3-1 sampai level-3-3
         else if (lowerName.Contains("level-3-") || lowerName.Contains("level3") || lowerName.Contains("level 3"))
         {
             return level3BGM;
@@ -159,10 +169,31 @@ public class BGMManager : MonoBehaviour
     // Fungsi pemanggil BGM Boss khusus saat battle terpicu
     public void PlayBossBGM()
     {
-        if (currentClip != bossBGM && bossBGM != null)
+        AudioClip targetBossClip = DetermineBossBGMForScene(SceneManager.GetActiveScene().name);
+        if (currentClip != targetBossClip && targetBossClip != null)
         {
-            PlayClipWithFade(bossBGM);
+            PlayClipWithFade(targetBossClip);
         }
+    }
+
+    private AudioClip DetermineBossBGMForScene(string sceneName)
+    {
+        string lowerName = sceneName.ToLower();
+
+        if (lowerName.Contains("level-1-") || lowerName.Contains("level1") || lowerName.Contains("level 1"))
+        {
+            return level1BossBGM;
+        }
+        else if (lowerName.Contains("level-2-") || lowerName.Contains("level2") || lowerName.Contains("level 2"))
+        {
+            return level2BossBGM;
+        }
+        else if (lowerName.Contains("level-3-") || lowerName.Contains("level3") || lowerName.Contains("level 3"))
+        {
+            return level3BossBGM;
+        }
+
+        return level3BossBGM; // Fallback default
     }
 
     // Kembalikan ke BGM level biasa (misal setelah menang atau saat respawn)

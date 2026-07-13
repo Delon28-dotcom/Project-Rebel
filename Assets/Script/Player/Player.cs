@@ -214,6 +214,19 @@ public class Player : MonoBehaviour
     {
         if (anim == null || playerCollider == null || headCheck == null) return;
         
+        // Hentikan proses logika dan animasi jika game sedang dipause
+        if (Time.timeScale == 0f)
+        {
+            // Bersihkan input tombol aksi agar tidak menumpuk saat di-unpause
+            JumpPressed = false;
+            AttackPressed = false;
+            SpellcastPressed = false;
+            RollPressed = false;
+            GBPressed = false;
+            UltPressed = false;
+            return;
+        }
+        
         // BYPASS: PAKSA WALL JUMP DARI STATE MANAPUN (Kecuali Ledge Hang & Climb)
         if (JumpPressed && IsTouchingWall && !isGrounded && CurrentState != LedgeHangState && CurrentState != LedgeClimbState)
         {
