@@ -902,5 +902,16 @@ public class KingDeathState : KingState
             }
         }
         boss.gameObject.SetActive(false); // Sembunyikan GameObject boss
+
+        // Setelah Aarakocra kalah, picu transisi ke scene Credits
+        RoomTransitionManager transitionManager = ServiceLocator.Get<RoomTransitionManager>(false);
+        if (transitionManager != null)
+        {
+            transitionManager.EnterRoom("Credits", "");
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Credits");
+        }
     }
 }
