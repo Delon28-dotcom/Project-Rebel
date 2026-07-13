@@ -5250,6 +5250,7 @@ GameObject:
   - component: {fileID: 1298242386}
   - component: {fileID: 1298242385}
   - component: {fileID: 1298242395}
+  - component: {fileID: 1298242396}
   m_Layer: 7
   m_Name: Bandit
   m_TagString: Untagged
@@ -5509,6 +5510,21 @@ MonoBehaviour:
   targetScene: Level_2-1
   spawnID: DoorJ
   delayBeforeTransition: 2.5
+--- !u!114 &1298242396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298242384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd27440e8da5ca7499a41d4b80c8b31c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossTriggerBGM
+  useTriggerCollider: 0
+  triggerDistance: 10
+  bossHealth: {fileID: 1298242385}
 --- !u!1 &1434404043
 GameObject:
   m_ObjectHideFlags: 0

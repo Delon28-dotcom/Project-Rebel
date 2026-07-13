@@ -6487,6 +6487,7 @@ GameObject:
   - component: {fileID: 88976285}
   - component: {fileID: 88976280}
   - component: {fileID: 88976290}
+  - component: {fileID: 88976291}
   m_Layer: 7
   m_Name: True_Knight
   m_TagString: Untagged
@@ -6701,6 +6702,21 @@ MonoBehaviour:
     m_Bits: 256
   enemyID: true_knight_boss_level_2
   currentStateNameDebug: 
+--- !u!114 &88976291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88976277}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd27440e8da5ca7499a41d4b80c8b31c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossTriggerBGM
+  useTriggerCollider: 0
+  triggerDistance: 10
+  bossHealth: {fileID: 88976280}
 --- !u!1 &101455212
 GameObject:
   m_ObjectHideFlags: 0
