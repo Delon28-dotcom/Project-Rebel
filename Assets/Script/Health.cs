@@ -18,6 +18,9 @@ public class Health : MonoBehaviour
     [Header("Popup Settings")]
     public GameObject damagePopupPrefab;
 
+    [Header("Invincibility Settings")]
+    public bool isInvulnerable = false;
+
     void Start()
     {
         // Set darah penuh saat game dimulai
@@ -29,6 +32,7 @@ public class Health : MonoBehaviour
     public void ChangeHealth(int amount, Vector2 sourcePosition)
     {
         if (amount == 0) return;
+        if (amount < 0 && isInvulnerable) return; // Mengabaikan damage jika sedang kebal (invulnerable)
 
         health += amount;
 

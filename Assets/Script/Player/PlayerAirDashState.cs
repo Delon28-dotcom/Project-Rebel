@@ -21,6 +21,9 @@ public class PlayerAirDashState : PlayerState
         player.rb.linearVelocity = new Vector2(player.airDashSpeed * player.facingDirection, 0f);
 
         timer = player.airDashDuration;
+
+        // Aktifkan kekebalan saat air dash dimulai
+        player.health.isInvulnerable = true;
     }
 
     public override void Exit()
@@ -31,6 +34,9 @@ public class PlayerAirDashState : PlayerState
         
         // Sisakan sedikit momentum meluncur maju agar gerakan mengalir lancar
         player.rb.linearVelocity = new Vector2(player.rb.linearVelocity.x * 0.3f, 0f);
+
+        // Matikan kekebalan setelah air dash selesai
+        player.health.isInvulnerable = false;
     }
 
     public override void LogicUpdate()

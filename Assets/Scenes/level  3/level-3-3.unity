@@ -882,8 +882,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   health: 6
-  maxHealth: 100
+  maxHealth: 20
   damagePopupPrefab: {fileID: 3939414391707669685, guid: 61f683409f1524d4989c0d884f444f8e, type: 3}
+  isInvulnerable: 0
 --- !u!114 &739540904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1121,9 +1122,9 @@ MonoBehaviour:
   runSpeed: 4.5
   chaseRange: 12
   attackRange: 2
-  attack1Damage: 15
-  attack2Damage: 25
-  attack3Damage: 35
+  attack1Damage: 10
+  attack2Damage: 15
+  attack3Damage: 20
   attackCooldown: 2
   targetLayer:
     serializedVersion: 2
@@ -1132,6 +1133,12 @@ MonoBehaviour:
   maxPoise: 100
   staggerDuration: 0.8
   phase2HealthPercent: 0.5
+  aarakocraController: {fileID: 9100000, guid: 0e7a7ac2381752749acb7f1db56729fe, type: 2}
+  aarakocraMaxHealth: 50
+  aarakocraAttack1Damage: 10
+  aarakocraAttack2Damage: 15
+  aarakocraAttackRange: 3
+  aarakocraScaleMultiplier: 2
   currentStateNameDebug: 
 --- !u!1 &746651798
 GameObject:
@@ -37833,6 +37840,7 @@ MonoBehaviour:
   health: 20
   maxHealth: 20
   damagePopupPrefab: {fileID: 0}
+  isInvulnerable: 0
 --- !u!114 &1553230761
 MonoBehaviour:
   m_ObjectHideFlags: 0
