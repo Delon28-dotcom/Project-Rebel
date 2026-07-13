@@ -523,7 +523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 898bbc7811c2a2f45af7878f65f04605, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
-  spawnID: DoorB
+  spawnID: DoorH
 --- !u!1 &586030731
 GameObject:
   m_ObjectHideFlags: 0
@@ -21265,7 +21265,7 @@ GameObject:
   - component: {fileID: 1001457753}
   - component: {fileID: 1001457756}
   m_Layer: 0
-  m_Name: DoorA
+  m_Name: DoorH
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21359,7 +21359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
   targetScene: level-3-2
-  spawnID: DoorB
+  spawnID: DoorH
 --- !u!1 &1028116426
 GameObject:
   m_ObjectHideFlags: 0
