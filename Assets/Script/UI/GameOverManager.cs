@@ -75,8 +75,11 @@ public class GameOverManager : MonoBehaviour
         }
     }
 
+    private Player deadPlayer;
+
     public void StartRedScreenSequence(Player player)
     {
+        deadPlayer = player;
         StartCoroutine(RedScreenRoutine(player));
     }
 
@@ -123,33 +126,49 @@ public class GameOverManager : MonoBehaviour
         }
     }
 
+    public void ResetCameraZoom()
+    {
+        isZooming = false;
+        CameraManager cm = ServiceLocator.Get<CameraManager>(false);
+        if (cm != null && cm.VCam != null)
+        {
+            cm.VCam.Lens.OrthographicSize = 5f; // Kembalikan ke ukuran normal
+        }
+        else if (vcam != null)
+        {
+            vcam.Lens.OrthographicSize = 5f;
+        }
+    }
+
     // Panggil fungsi ini dari OnClick() di tombol Restart
     public void RestartGame()
     {
         Time.timeScale = 1f;
-        
-        // 1. Reset Zoom Kamera agar tidak nyangkut saat re-load scene
-        if (vcam != null)
+        ResetCameraZoom();
+
+        // Coba respawn menggunakan PlayerRespawnManager yang cerdas
+        if (PlayerRespawnManager.Instance != null && deadPlayer != null)
         {
-            vcam.Lens.OrthographicSize = 5f; // Kembalikan ke ukuran normal
+            PlayerRespawnManager.Instance.RespawnPlayer(deadPlayer);
         }
-
-        string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; 
-        string sceneToLoad = currentScene;
-
-        // Logika super pintar: Mendeteksi segala format tulisan (level-1-3 atau Level_2-3)
-        string lower = currentScene.ToLower();
-        if (lower.StartsWith("level"))
+        else
         {
-            int lastDash = currentScene.LastIndexOf('-');
-            if (lastDash > 0)
+            // Fallback lama jika berjalan mandiri tanpa Bootstrap
+            string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; 
+            string sceneToLoad = currentScene;
+
+            string lower = currentScene.ToLower();
+            if (lower.StartsWith("level"))
             {
-                // Mengambil string dari awal sampai sebelum dash terakhir (misal "level-1" atau "Level_2")
-                sceneToLoad = currentScene.Substring(0, lastDash) + "-1";
+                int lastDash = currentScene.LastIndexOf('-');
+                if (lastDash > 0)
+                {
+                    sceneToLoad = currentScene.Substring(0, lastDash) + "-1";
+                }
             }
-        }
 
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneToLoad);
+        }
     }
 
     public void LoadMainMenu()
