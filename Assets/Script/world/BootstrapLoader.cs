@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public static class BootstrapLoader
 {
     private const string BOOTSTRAP_SCENE = "Bootstrap";
-    private const string MAIN_MENU = "Main Menu";
+    private const string MAIN_MENU = "MainMenu";
     private static bool isBootstrapLoading = false;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
