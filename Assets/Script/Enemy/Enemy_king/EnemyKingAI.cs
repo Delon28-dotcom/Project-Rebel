@@ -40,6 +40,8 @@ public class EnemyKingAI : MonoBehaviour
     public int attack3Damage = 35;
     public float attackCooldown = 2f;
     public LayerMask targetLayer;
+
+    [Header("References")]
     public Transform attackPoint;
 
     [Header("Poise Settings")]
@@ -215,7 +217,17 @@ public class EnemyKingAI : MonoBehaviour
 
         if (!isAarakocra)
         {
-            // Transisi ke Ancient Creature!
+            // TRANSFORMASI ke Ancient Creature (bukan mati sesungguhnya)!
+            // Beritahu BossTriggerBGM agar TIDAK menghentikan BGM Boss.
+            BossTriggerBGM bossBGM = GetComponent<BossTriggerBGM>();
+            if (bossBGM == null) bossBGM = GetComponentInParent<BossTriggerBGM>();
+            if (bossBGM == null) bossBGM = FindFirstObjectByType<BossTriggerBGM>();
+            if (bossBGM != null)
+            {
+                bossBGM.suppressNextDeathRestore = true;
+                Debug.Log("[EnemyKingAI] Transformasi! BGM Boss dikunci agar tetap berbunyi saat menjadi Aarakocra.");
+            }
+
             isAarakocra = true;
             ChangeState(new KingTransformationState(this));
         }
@@ -262,7 +274,6 @@ public class EnemyKingAI : MonoBehaviour
         }
     }
 }
-
 // ==================== FSM STATES IMPLEMENTATIONS ====================
 
 // 1. STATE IDLE (KING HUMAN)
@@ -902,5 +913,16 @@ public class KingDeathState : KingState
             }
         }
         boss.gameObject.SetActive(false); // Sembunyikan GameObject boss
+
+        // Setelah Aarakocra kalah, picu transisi ke scene Credits
+        RoomTransitionManager transitionManager = ServiceLocator.Get<RoomTransitionManager>(false);
+        if (transitionManager != null)
+        {
+            transitionManager.EnterRoom("Credits", "");
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Credits");
+        }
     }
 }

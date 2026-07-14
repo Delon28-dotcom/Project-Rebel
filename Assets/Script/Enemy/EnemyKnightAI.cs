@@ -188,6 +188,17 @@ public class EnemyKnightAI : MonoBehaviour
         }
     }
 
+    // Fungsi kosong untuk menangkap Animation Event bawaan dari aset agar tidak error
+    public void Attack()
+    {
+        // Sengaja dibiarkan kosong karena serangan ditangani lewat Coroutine di State
+    }
+
+    public void AttackAnimationFinished()
+    {
+        // Sama, fungsi kosong untuk menghindari error "has no receiver"
+    }
+
     public void DealDamage(int damageAmount, float range)
     {
         Vector2 checkPos = (Vector2)transform.position + new Vector2(FacingDirection * 1.0f, 0f);

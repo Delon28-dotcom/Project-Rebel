@@ -217,6 +217,17 @@ public class EnemyTrueKnightAI : MonoBehaviour
         }
     }
 
+    // Fungsi kosong untuk menangkap Animation Event bawaan dari aset agar tidak error
+    public void Attack()
+    {
+        // Sengaja dibiarkan kosong karena serangan ditangani lewat Coroutine di State
+    }
+
+    public void AttackAnimationFinished()
+    {
+        // Sama, fungsi kosong untuk menghindari error "has no receiver"
+    }
+
     public void DealDamage(int damageAmount, float range)
     {
         Vector2 checkPos = (Vector2)transform.position + new Vector2(FacingDirection * 1.0f, 0f);
@@ -492,6 +503,18 @@ public class TrueKnightBlockState : TrueKnightState
         timer -= Time.deltaTime;
         if (timer <= 0f)
         {
+            // Setelah memblokir, langsung lakukan serangan balasan jika dekat
+            if (boss.PlayerTransform != null)
+            {
+                float distance = Vector2.Distance(boss.transform.position, boss.PlayerTransform.position);
+                if (distance <= boss.attackRange * 1.3f)
+                {
+                    boss.ChangeState(new TrueKnightAttackState(boss));
+                    return;
+                }
+            }
+
+            // Jika jauh, kembali mengejar
             boss.ChangeState(new TrueKnightChaseState(boss));
         }
     }
@@ -501,16 +524,6 @@ public class TrueKnightBlockState : TrueKnightState
         if (health != null)
         {
             health.isInvulnerable = false;
-        }
-
-        // Setelah memblokir, langsung lakukan serangan balasan instan
-        if (boss.PlayerTransform != null)
-        {
-            float distance = Vector2.Distance(boss.transform.position, boss.PlayerTransform.position);
-            if (distance <= boss.attackRange * 1.3f)
-            {
-                boss.ChangeState(new TrueKnightAttackState(boss));
-            }
         }
     }
 }

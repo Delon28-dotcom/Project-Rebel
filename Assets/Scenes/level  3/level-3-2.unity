@@ -476,9 +476,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2
@@ -1258,9 +1258,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2
@@ -2350,9 +2350,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2
@@ -37942,9 +37942,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2
@@ -39142,9 +39142,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2
@@ -39649,9 +39649,9 @@ MonoBehaviour:
   chaseSpeed: 4
   chaseRange: 8
   attackRange: 1.8
-  attackDamage: 15
+  attackDamage: 10
   attackCooldown: 1.5
-  blockChance: 0.4
+  blockChance: 0.2
   blockDuration: 0.8
   groundLayer:
     serializedVersion: 2

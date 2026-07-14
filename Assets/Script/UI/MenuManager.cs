@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem; // Diperlukan untuk mendukung InputActionReference (Unity New Input System)
+using UnityEngine.EventSystems; // Untuk navigasi UI via Gamepad
 
 public class MenuManager : MonoBehaviour
 {
@@ -74,12 +75,28 @@ public class MenuManager : MonoBehaviour
 
     private void Update()
     {
-        // Jika Input Action (New Input System) sudah dipasang di Inspector, 
-        // maka deteksi input akan ditangani otomatis oleh event listener (OnToggleMenuAction).
-        // Jika TIDAK dipasang, kita gunakan fallback direct key check di bawah ini:
-        if (menuToggleAction == null && IsKeyPressed(toggleKey))
+        // Deteksi Gamepad Input untuk navigasi menu
+        if (Gamepad.current != null)
         {
-            Debug.Log($"[MenuManager] Fallback key '{toggleKey}' detected!");
+            // Gamepad Select/Back/View button untuk membuka status menu (TAB/C)
+            if (Gamepad.current.selectButton.wasPressedThisFrame)
+            {
+                Debug.Log("[MenuManager] Gamepad Select button detected!");
+                ToggleMainMenu();
+            }
+
+            // Gamepad B Button (buttonEast) untuk menutup menu teratas
+            if (Gamepad.current.buttonEast.wasPressedThisFrame && openMenuStack.Count > 0)
+            {
+                Debug.Log("[MenuManager] Gamepad B button detected!");
+                CloseTopMenu();
+            }
+        }
+
+        // Jika Input Action (New Input System) tidak dipasang, gunakan fallback keyboard (mendukung C maupun TAB)
+        if (menuToggleAction == null && (IsKeyPressed(toggleKey) || IsKeyPressed(KeyCode.Tab)))
+        {
+            Debug.Log($"[MenuManager] Toggle key or Tab detected!");
             ToggleMainMenu();
         }
 
@@ -149,6 +166,13 @@ public class MenuManager : MonoBehaviour
         menu.Open(fadeDuration);
         openMenuStack.Push(menu);
         lastActiveMenu = menu;
+
+        // Otomatis fokus/pilih elemen UI pertama yang bisa dinavigasi agar Gamepad bisa langsung mengontrol
+        UnityEngine.UI.Selectable firstSelectable = menu.GetComponentInChildren<UnityEngine.UI.Selectable>();
+        if (firstSelectable != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(firstSelectable.gameObject);
+        }
 
         UpdateGamePauseState();
     }

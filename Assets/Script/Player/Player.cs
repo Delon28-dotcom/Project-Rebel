@@ -242,6 +242,10 @@ public class Player : MonoBehaviour
     private void LateUpdate()
     {
         if (anim == null) return;
+
+        // JANGAN KUNCI posisi jika sedang bergantung atau memanjat ledge, agar visual offset animasi panjat berfungsi!
+        if (CurrentState == LedgeHangState || CurrentState == LedgeClimbState) return;
+
         // Kunci posisi Y sprite lokal agar selalu mengikuti offset manual yang Anda atur di Editor (mencegah drift)
         anim.transform.localPosition = new Vector3(anim.transform.localPosition.x, InitialSpriteLocalY, 0f);
     }
@@ -387,6 +391,20 @@ public class Player : MonoBehaviour
 
             if (ledgeHit)
             {
+                // FILTER 1: Normal permukaan HARUS menghadap ke atas (y > 0)
+                // Ini mencegah player menempel pada sisi bawah platform (ceiling/plafon)
+                if (ledgeHit.normal.y < 0.5f)
+                {
+                    return false;
+                }
+
+                // FILTER 2: Tepi yang terdeteksi harus berada DI ATAS posisi kepala player
+                // Ini mencegah player menempel pada tepi yang ada di bawahnya (tile ground biasa)
+                if (ledgeHit.point.y < headCheck.position.y)
+                {
+                    return false;
+                }
+
                 // Sudut platform yang presisi
                 Vector2 ledgeCorner = new Vector2(wallX, ledgeHit.point.y);
 
