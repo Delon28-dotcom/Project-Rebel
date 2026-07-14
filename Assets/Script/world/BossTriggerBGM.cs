@@ -16,6 +16,12 @@ public class BossTriggerBGM : MonoBehaviour
     private Transform playerTransform;
     private bool bgmTriggered = false;
 
+    /// <summary>
+    /// Set ini ke TRUE sebelum boss mati karena transformasi (bukan mati sesungguhnya),
+    /// agar BGM boss tidak dihentikan di tengah fase pertarungan.
+    /// </summary>
+    [HideInInspector] public bool suppressNextDeathRestore = false;
+
     private void Awake()
     {
         // Cari komponen Health di objek ini jika belum diisi secara manual di Inspector
@@ -95,10 +101,19 @@ public class BossTriggerBGM : MonoBehaviour
 
     private void HandleBossDeath(Vector2 deathSource)
     {
+        // Jika flag ini aktif, berarti kematian ini adalah TRANSFORMASI (bukan mati sesungguhnya).
+        // Tahan BGM boss agar tetap berbunyi, dan reset flag untuk kematian berikutnya.
+        if (suppressNextDeathRestore)
+        {
+            suppressNextDeathRestore = false;
+            Debug.Log($"[BossTriggerBGM] Boss {gameObject.name} bertransformasi. BGM Boss tetap dipertahankan.");
+            return;
+        }
+
         if (BGMManager.Instance != null)
         {
             BGMManager.Instance.RestoreLevelBGM();
-            Debug.Log($"[BossTriggerBGM] Boss {gameObject.name} kalah! Mengembalikan BGM Level biasa.");
+            Debug.Log($"[BossTriggerBGM] Boss {gameObject.name} kalah permanen! Mengembalikan BGM Level biasa.");
         }
 
         // Picu layar Boss Defeated secara otomatis jika UI aktif di scene

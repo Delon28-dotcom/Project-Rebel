@@ -217,7 +217,17 @@ public class EnemyKingAI : MonoBehaviour
 
         if (!isAarakocra)
         {
-            // Transisi ke Ancient Creature!
+            // TRANSFORMASI ke Ancient Creature (bukan mati sesungguhnya)!
+            // Beritahu BossTriggerBGM agar TIDAK menghentikan BGM Boss.
+            BossTriggerBGM bossBGM = GetComponent<BossTriggerBGM>();
+            if (bossBGM == null) bossBGM = GetComponentInParent<BossTriggerBGM>();
+            if (bossBGM == null) bossBGM = FindFirstObjectByType<BossTriggerBGM>();
+            if (bossBGM != null)
+            {
+                bossBGM.suppressNextDeathRestore = true;
+                Debug.Log("[EnemyKingAI] Transformasi! BGM Boss dikunci agar tetap berbunyi saat menjadi Aarakocra.");
+            }
+
             isAarakocra = true;
             ChangeState(new KingTransformationState(this));
         }

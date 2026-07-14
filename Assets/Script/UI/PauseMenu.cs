@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -58,6 +59,13 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        // Deteksi Gamepad Start Button untuk memicu Pause
+        if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame)
+        {
+            TogglePause();
+            return;
+        }
+
         if (pauseAction == null)
         {
             if (Keyboard.current != null && pauseKey == KeyCode.Escape)
@@ -115,6 +123,13 @@ public class PauseMenu : MonoBehaviour
         if (pauseMenuUI != null)
         {
             pauseMenuUI.SetActive(true);
+
+            // Otomatis pilih element UI pertama di Pause Menu agar Gamepad bisa langsung menavigasi menu
+            UnityEngine.UI.Selectable firstSelectable = pauseMenuUI.GetComponentInChildren<UnityEngine.UI.Selectable>();
+            if (firstSelectable != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(firstSelectable.gameObject);
+            }
         }
         
         // Sembunyikan UI lainnya

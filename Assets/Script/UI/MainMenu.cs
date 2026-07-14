@@ -38,6 +38,31 @@ public class MainMenu : MonoBehaviour
 
     private bool isTransitioning = false;
 
+    private void Start()
+    {
+        // Otomatis cari dan pilih elemen UI pertama (tombol Play) agar gamepad bisa langsung mengontrol
+        UnityEngine.UI.Selectable firstSelectable = GetComponentInChildren<UnityEngine.UI.Selectable>();
+        if (firstSelectable == null)
+        {
+            firstSelectable = FindFirstObjectByType<UnityEngine.UI.Selectable>();
+        }
+
+        if (firstSelectable != null)
+        {
+            StartCoroutine(SelectFirstSelectableRoutine(firstSelectable));
+        }
+    }
+
+    private IEnumerator SelectFirstSelectableRoutine(UnityEngine.UI.Selectable selectable)
+    {
+        // Tunggu 1 frame agar EventSystem terinisialisasi penuh
+        yield return null;
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+        {
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(selectable.gameObject);
+        }
+    }
+
     public void PlayGame()
     {
         if (isTransitioning) return; 

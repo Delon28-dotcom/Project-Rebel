@@ -66,7 +66,12 @@ public class Chest : MonoBehaviour
         // Mendeteksi tombol E (Interact)
         bool pressInteract = playerInput.actions["Interact"].WasPressedThisFrame();
 
-        if (pressUp || pressInteract)
+        // Fallback Gamepad: Tombol A/Cross (buttonSouth) atau X/Square (buttonWest)
+        bool gamepadInteract = UnityEngine.InputSystem.Gamepad.current != null && 
+            (UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame || 
+             UnityEngine.InputSystem.Gamepad.current.buttonWest.wasPressedThisFrame);
+
+        if (pressUp || pressInteract || gamepadInteract)
         {
             Debug.Log("Peti menerima perintah BUKA!");
             StartCoroutine(OpenChestRoutine());

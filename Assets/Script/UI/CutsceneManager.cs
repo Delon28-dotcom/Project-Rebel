@@ -79,7 +79,12 @@ public class CutsceneManager : MonoBehaviour
         // Cek tombol E (sebagai opsi tambahan agar seragam dengan tombol interact NPC)
         bool pressE = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame;
 
-        if (pressSpace || pressE)
+        // Fallback Gamepad: Tombol A/Cross (buttonSouth) atau X/Square (buttonWest)
+        bool gamepadPress = UnityEngine.InputSystem.Gamepad.current != null && 
+            (UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame || 
+             UnityEngine.InputSystem.Gamepad.current.buttonWest.wasPressedThisFrame);
+
+        if (pressSpace || pressE || gamepadPress)
         {
             if (isTyping)
             {

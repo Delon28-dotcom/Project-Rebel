@@ -20,7 +20,6 @@ public class PlayerJumpState : PlayerState
 
     public override void LogicUpdate()
     {
-        /* NONAKTIFKAN SEMENTARA: DETEKSI LEDGE HANG
         // 0. DETEKSI LEDGE HANG (Referensi AlexDev)
         if (player.rb.linearVelocity.y < 0.1f)
         {
@@ -33,7 +32,6 @@ public class PlayerJumpState : PlayerState
                 return;
             }
         }
-        */
 
         // 1. TRANSISI KE WALL SLIDE ATAU CLIMB
         // Syarat: Di udara + Nempel dinding + Gerakan jatuh (Y < 0)

@@ -106,7 +106,12 @@ public class NPCInteractable : MonoBehaviour
         // Atau menggunakan deteksi tombol standar Input System (sebagai alternatif jika Interact error)
         bool backupInteract = UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.eKey.wasPressedThisFrame;
 
-        if (pressInteract || backupInteract)
+        // Fallback Gamepad: Tombol A/Cross (buttonSouth) atau X/Square (buttonWest)
+        bool gamepadInteract = UnityEngine.InputSystem.Gamepad.current != null && 
+            (UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame || 
+             UnityEngine.InputSystem.Gamepad.current.buttonWest.wasPressedThisFrame);
+
+        if (pressInteract || backupInteract || gamepadInteract)
         {
             // Jika dialog sedang berjalan, biarkan CutsceneManager yang menangani pencetan tombol E (untuk skip)
             // Jangan mulai ulang (StartCutscene) dari awal!

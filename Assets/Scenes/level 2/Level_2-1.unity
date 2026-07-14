@@ -6088,7 +6088,7 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   detectionRange: 10
-  minAttackDistance: 4.5
+  minAttackDistance: 2
   maxAttackDistance: 7.5
   attackDamage: 5
   attackCooldown: 2
@@ -6692,8 +6692,8 @@ MonoBehaviour:
   patrolSpeed: 2
   chaseSpeed: 3.5
   chaseRange: 9
-  attackRange: 1.8
-  attackDamage: 5
+  attackRange: 2
+  attackDamage: 10
   attackCooldown: 1.5
   blockChance: 0.4
   blockDuration: 0.8
@@ -7999,7 +7999,7 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   detectionRange: 10
-  minAttackDistance: 4.5
+  minAttackDistance: 2
   maxAttackDistance: 7.5
   attackDamage: 5
   attackCooldown: 2
@@ -175648,8 +175648,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWizardAI
   patrolSpeed: 1.5
   chaseSpeed: 3
-  detectionRange: 50
-  minAttackDistance: 4.5
+  detectionRange: 30
+  minAttackDistance: 2
   maxAttackDistance: 20
   attackDamage: 5
   attackCooldown: 2
@@ -177172,7 +177172,7 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   detectionRange: 10
-  minAttackDistance: 4.5
+  minAttackDistance: 2
   maxAttackDistance: 7.5
   attackDamage: 5
   attackCooldown: 2
@@ -177641,7 +177641,7 @@ MonoBehaviour:
   launchForce: 16
   lootPrefab: {fileID: 4884002441270101888, guid: 56598f1ca6d815a49acd67a268da7325, type: 3}
   lootTable:
-  - {fileID: 11400000, guid: 2b265c0734bef3b40b28137ce213cb93, type: 2}
+  - {fileID: 11400000, guid: d010ae7e666cdc949bb70c9833b94bf6, type: 2}
   chestID: 
 --- !u!61 &1566859627
 BoxCollider2D:
@@ -186023,7 +186023,7 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   detectionRange: 10
-  minAttackDistance: 4.5
+  minAttackDistance: 2
   maxAttackDistance: 7.5
   attackDamage: 5
   attackCooldown: 2
@@ -201413,7 +201413,7 @@ MonoBehaviour:
   launchForce: 16
   lootPrefab: {fileID: 4884002441270101888, guid: 56598f1ca6d815a49acd67a268da7325, type: 3}
   lootTable:
-  - {fileID: 11400000, guid: 2b265c0734bef3b40b28137ce213cb93, type: 2}
+  - {fileID: 11400000, guid: aed5bd9def27bb84c996900965d801d7, type: 2}
   chestID: 
 --- !u!61 &2113478628
 BoxCollider2D:

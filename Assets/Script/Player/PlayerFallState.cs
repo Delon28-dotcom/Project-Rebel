@@ -12,7 +12,6 @@ public class PlayerFallState : PlayerState
 
     public override void LogicUpdate()
     {
-        /* NONAKTIFKAN SEMENTARA: DETEKSI LEDGE HANG
         // 0. DETEKSI LEDGE HANG (Referensi AlexDev)
         if (player.rb.linearVelocity.y < 0.1f)
         {
@@ -25,7 +24,6 @@ public class PlayerFallState : PlayerState
                 return;
             }
         }
-        */
 
         // 1. Transisi ke Wall Slide atau Climb jika menempel dinding saat jatuh
         if (player.IsTouchingWall)

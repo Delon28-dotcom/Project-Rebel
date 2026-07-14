@@ -70,9 +70,11 @@ public class BGMManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (mode == LoadSceneMode.Additive) return;
+        // Abaikan jika scene yang dimuat adalah Bootstrap
+        if (scene.name == "Bootstrap") return;
 
         AudioClip targetClip = DetermineBGMForScene(scene.name);
+        if (targetClip == null) return; // Abaikan jika scene tidak memiliki BGM khusus
         
         // KUNCI UTAMA: Jika lagu target sama dengan yang sedang berputar, jangan di-restart!
         if (targetClip == currentClip)
@@ -91,18 +93,18 @@ public class BGMManager : MonoBehaviour
         {
             return mainMenuBGM;
         }
-        // Mencakup level-1-1 sampai level-1-6
-        else if (lowerName.Contains("level-1-") || lowerName.Contains("level1") || lowerName.Contains("level 1"))
+        // Cek Level 1 (Mendukung level-1, level_1, level1)
+        else if (lowerName.Contains("level-1") || lowerName.Contains("level_1") || lowerName.Contains("level1"))
         {
             return level1BGM;
         }
-        // Mencakup level-2-1 sampai level-2-6
-        else if (lowerName.Contains("level-2-") || lowerName.Contains("level2") || lowerName.Contains("level 2"))
+        // Cek Level 2 (Mendukung level-2, level_2, level2)
+        else if (lowerName.Contains("level-2") || lowerName.Contains("level_2") || lowerName.Contains("level2"))
         {
             return level2BGM;
         }
-        // Mencakup level-3-1 sampai level-3-3
-        else if (lowerName.Contains("level-3-") || lowerName.Contains("level3") || lowerName.Contains("level 3"))
+        // Cek Level 3 (Mendukung level-3, level_3, level3)
+        else if (lowerName.Contains("level-3") || lowerName.Contains("level_3") || lowerName.Contains("level3"))
         {
             return level3BGM;
         }

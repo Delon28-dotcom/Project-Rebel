@@ -620,8 +620,8 @@ MonoBehaviour:
     yang menyebabkan wabah blight untuk mengakhiri penderitaan para infected dengan
     membakar kerajaan
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
-  m_sharedMaterial: {fileID: -3423985629063814919, guid: c97131a72006a2e4eb7dd7b357d08066, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7f9eb1fcaec049342902da116048a348, type: 2}
+  m_sharedMaterial: {fileID: 2135939952983099550, guid: 7f9eb1fcaec049342902da116048a348, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

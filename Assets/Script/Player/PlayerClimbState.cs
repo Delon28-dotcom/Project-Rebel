@@ -53,9 +53,22 @@ public class PlayerClimbState : PlayerState
             return;
         }
 
-        // 3. Jika tidak lagi menempel dinding
+        // 3. Jika tidak lagi menempel dinding: cek apakah ada ledge dulu sebelum jatuh
         if (!player.IsTouchingWall)
         {
+            // Prioritaskan deteksi ledge saat player memanjat ke atas dan mencapai ujung dinding
+            if (player.MoveInput.y > 0.1f)
+            {
+                Vector2 hangPos, climbPos;
+                if (player.CheckForLedge(out hangPos, out climbPos))
+                {
+                    player.LedgeHangPos = hangPos;
+                    player.LedgeClimbPos = climbPos;
+                    player.ChangeState(player.LedgeHangState);
+                    return;
+                }
+            }
+
             player.ChangeState(player.FallState);
             return;
         }
@@ -79,7 +92,21 @@ public class PlayerClimbState : PlayerState
             player.rb.linearVelocity = Vector2.zero;
         }
 
-        // 6. Sinkronisasi Animasi secara dinamis
+        // 6. Deteksi Ledge saat memanjat ke atas (dinding masih tersentuh)
+        // Ini menangkap kasus saat player tepat berada setinggi tepi platform
+        if (player.MoveInput.y > 0.1f)
+        {
+            Vector2 hangPos, climbPos;
+            if (player.CheckForLedge(out hangPos, out climbPos))
+            {
+                player.LedgeHangPos = hangPos;
+                player.LedgeClimbPos = climbPos;
+                player.ChangeState(player.LedgeHangState);
+                return;
+            }
+        }
+
+        // 7. Sinkronisasi Animasi secara dinamis
         UpdateAnimation();
     }
 
